@@ -1,0 +1,25 @@
+labels:
+    - name: ticket-intake
+      color: "1d76db"
+      purpose: Getting the next ticket from Raiden
+      use_for:
+          - Raiden backend API client and authentication
+          - Choosing and claiming the next ticket
+
+    - name: orchestration
+      color: "5319e7"
+      purpose: Running the Nexus pipeline for a ticket
+      use_for:
+          - Stage sequencing from specify to distill
+          - Gates, retries, stops and resuming a run
+
+    - name: infrastructure
+      color: "0e8a16"
+      purpose: Runtime, CI/CD and repo tooling
+      use_for:
+          - Build, packaging and deployment
+          - CI pipelines and dependency checks
+
+usage_guidelines:
+    - Every implementation issue carries exactly one primary label.
+    - Use infrastructure for work with no user-visible change.
