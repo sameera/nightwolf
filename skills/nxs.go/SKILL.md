@@ -27,6 +27,15 @@ Two facts shape everything below:
 
 If the lead's message already carries rules ("stop if the receipt has medium findings", "don't merge"), those win over the defaults here. Write them into the ledger.
 
+### A stub
+
+A stub is an epic that has been identified but not planned. It has no stories yet. The repository's unplanned label marks it, `needs-refinement` unless the repository names another (`nexus config resolve unplanned-label`). A stub carries the epic label too, so the epic label never shows that an issue is planned. Preflight reports `stub=yes`, `stub=no` or `stub=unknown`.
+
+- **`stub=yes`:** tell the lead the issue is a stub. The first stage is promotion: a subagent runs `/nxs.epic <number>` on that issue.
+- **No later stage while the label is on the issue.** Start no decision record, design document, implement, analyze, close or distill for it. This holds while you wait for an answer and when the run stops. "Keep working" and "pre-stage the next command" never mean starting one of these.
+- **`stub=unknown`:** read the label and the issue's labels yourself before any stage. When you cannot, stop and say why.
+- **`stub=no`:** the run starts as for any other issue.
+
 ### Issue or description
 
 Decide by what the lead asks you to deliver, not by whether the text has a `#` number in it.
@@ -108,7 +117,7 @@ A **single-owner repo** is a single-repo workspace whose GitHub owner is the aut
 
 ## Before the first stage
 
-Run `scripts/preflight.sh <issue-number>`, or `scripts/preflight.sh --new` for a description, and read its output. It is read-only. It reports the Nexus version, the workspace shape, the login, the checkout's state, the test command, running implement processes, open distillation PRs, and the issue's labels and sub-issues. With `--new` it leaves out the issue's parts.
+Run `scripts/preflight.sh <issue-number>`, or `scripts/preflight.sh --new` for a description, and read its output. It is read-only. It reports the Nexus version, the workspace shape, the login, the checkout's state, the test command, running implement processes, open distillation PRs, the issue's labels and sub-issues, and whether it is a stub. With `--new` it leaves out the issue's parts.
 
 Then:
 
@@ -136,7 +145,7 @@ Everything you post to GitHub carries this mark, so a later reader can tell the 
 
 Details, commands and done-when checks for each stage are in `references/stages.md`. Read it before you start. The shape:
 
-1. **`/nxs.epic`** when the issue is not yet a planned epic, or the run started from a description. Run it in a subagent that returns its gates to you.
+1. **`/nxs.epic`** when the issue is a stub or not yet a planned epic, or the run started from a description. Run it in a subagent that returns its gates to you.
 2. **`/nxs.decision-record <epic>`** when the epic carries `needs-design`. Run it in a subagent that returns its gates. If a design artifact exists, the record must carry it as guarantees. Have an independent agent review the draft before any approval.
 3. **`nexus implement <epic>`** as a background shell command through `scripts/run-logged.sh`. It builds each story in its own session, then runs analyze and fix rounds itself. It never asks; it stops with exit 1.
 4. **The receipt.** Read it from the PR. Handle blockers, mediums and departures per `references/receipt.md`.

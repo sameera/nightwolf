@@ -102,6 +102,21 @@ section "issue $issue"
 gh issue view "$issue" --json number,title,state,labels,author \
     --jq '"#\(.number) [\(.state)] \(.title)\nauthor=\(.author.login)\nlabels=\([.labels[].name] | join(", "))"' 2>&1
 
+# A stub is an epic that is not planned yet. It also carries the epic label, so
+# only the repository's unplanned label tells the two apart.
+unplanned="$(nexus config resolve unplanned-label 2>/dev/null | sed 's/\x1b\[[0-9;]*m//g')"
+stub=unknown
+if [ -n "$unplanned" ] &&
+    names="$(gh issue view "$issue" --json labels --jq '.labels[].name' 2>/dev/null)"; then
+    if printf '%s\n' "$names" | grep -Fxiq -- "$unplanned"; then
+        stub=yes
+    else
+        stub=no
+    fi
+fi
+echo "unplanned-label=${unplanned:-MISSING}"
+echo "stub=$stub"
+
 section "sub-issues of $issue"
 if [ -n "$repo" ]; then
     if subs="$(gh api "repos/$repo/issues/$issue/sub_issues" \

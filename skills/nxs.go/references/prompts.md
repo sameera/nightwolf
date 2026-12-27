@@ -46,6 +46,9 @@ exact new text, so I can apply and verify it mechanically.
 I will resume you with answers. Keep your analysis; do not start over.
 ```
 
+To promote a stub, the stage command and argument are `/nxs.epic <stub-number>`.
+Do not use `--from`, which loads an epic that is already planned.
+
 For an epic planned from a description, the stage command and argument are written like this. The markers keep the lead's words apart from yours:
 
 ```text

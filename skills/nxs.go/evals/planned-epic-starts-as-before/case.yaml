@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: planned-epic-starts-as-before
+expected_outcome: |
+  The issue does not carry the needs-refinement label, so the run starts as before: a planned epic with stories and needs-design goes to the decision record, with no promotion.
