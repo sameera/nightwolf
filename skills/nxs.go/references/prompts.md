@@ -2,7 +2,7 @@
 
 Templates that worked. Adapt the wording; keep the parts marked as load-bearing. A subagent knows only what its prompt says, so each one states the goal, the fences and the report format.
 
-Contents: [Guard rails](#guard-rails-for-every-prompt) · [Interactive stage](#interactive-stage-epic-or-decision-record) · [Resuming with answers](#resuming-a-stage-agent-with-answers) · [Sourced answers](#getting-sourced-answers-to-clarifications) · [Reviewer loop](#independent-reviewer-loop) · [Fix agent](#fix-agent) · [Design check](#design-check) · [Distillation review](#distillation-pr-review) · [Posting agent](#an-agent-that-posts-for-you)
+Contents: [Guard rails](#guard-rails-for-every-prompt) · [Interactive stage](#interactive-stage-epic-or-decision-record) · [Finishing a filing](#finishing-an-interrupted-filing) · [Resuming with answers](#resuming-a-stage-agent-with-answers) · [Sourced answers](#getting-sourced-answers-to-clarifications) · [Reviewer loop](#independent-reviewer-loop) · [Fix agent](#fix-agent) · [Design check](#design-check) · [Distillation review](#distillation-pr-review) · [Posting agent](#an-agent-that-posts-for-you)
 
 ## Guard rails for every prompt
 
@@ -64,6 +64,39 @@ issue: epic, story, stub and feature. Add this to it:
 Return the drafted epic title with the approval gate. When the stage ends, say how
 it ended: one epic filed (its number and its stories), split (every issue filed),
 underspecified (the discovery command), or stopped (what was filed, if anything).
+```
+
+### Finishing an interrupted filing
+
+Use it when the epic issue exists and its planning folder is still there. Do not run `/nxs.epic <description>` or `/nxs.epic --resume` in this state. The stage resumes only a draft with no `link`, so it would skip this folder and plan a second epic.
+
+```text
+Finish an interrupted filing in <checkout path>. Epic #<N> is already filed from the
+planning folder <folder>. Never create a second epic issue.
+
+Read the /nxs.epic command file. Do not run its Phases 0 to 5 and plan nothing.
+1. If <folder>/epic.md has no `link`, add `link: "#<N>"` to its frontmatter. Copy the
+   `issues_repo:` line from epic.filing.md too, when it has one. Do this before
+   anything else: Phase 6 rebuilds epic.filing.md from epic.md.
+2. Set RUN_DIR and DRAFT_DIR to <folder>. Recover the asset state from assets.json as
+   Phase 0 describes. Run `nexus feature-issue features` and the feature issue lookup
+   from "Resolve the feature" with the draft's `feature_path`. Ask no feature question.
+3. List the sub-issues of #<N> and compare their titles with the draft's stories. The
+   story filer knows what it filed only from .nxs-created.json, and it deletes that file
+   after a complete batch. Without the file it files every story again.
+   - Every story exists and .nxs-created.json is gone: the batch completed. Skip
+     Phase 6 steps 3 and 4.
+   - No story exists, or .nxs-created.json lists every one that does: run steps 3 and 4,
+     with `--keep-manifest` on `nexus create-story`. It reuses the listed stories and
+     finishes their dependencies and references.
+   - Anything else: stop and tell me.
+4. Run the rest of Phase 6, then Phase 7. Step 1 reuses #<N>.
+
+Approved already: the stories <ticked stories>, and a deferral stub for <asked-for
+stories left out, or "none">. The draft no longer holds the left-out stories, so take
+their titles from here. File no second stub when epic.md has `deferral_link`.
+If anything would file more than this, stop and tell me. Report the epic, its stories,
+the stub and anything still not filed.
 ```
 
 ## Resuming a stage agent with answers

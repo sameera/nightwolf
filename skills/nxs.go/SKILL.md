@@ -52,9 +52,17 @@ In the status message when planning ends, and again in the final report, name th
 
 Before any planning, read the description in each `.nexus/tmp/nxs-go/*/ledger.md`. When one holds this description word for word, continue that run. Never plan it a second time.
 
-- **The ledger names a filed epic:** continue with that epic from its current stage.
+- **The ledger names a filed epic:** continue with that epic from its current stage. When its planning folder is still there, first finish the filing with the prompt under "Finishing an interrupted filing" in `references/prompts.md`.
 - **The ledger names the issues of a split:** name them again and stop.
-- **Approval was sent, but no number is recorded:** the filing may have happened. Read `link` in `.nexus/tmp/planning/*/epic.md`. With the folder gone, search the issues for the approved epic title (`gh issue list --state all --search "<title> in:title"`). A filed epic is the one to use. When its stories are incomplete, have the stage finish the filing from the kept folder; it reuses what was filed.
+- **Approval was sent, but no number is recorded:** the filing may have happened. Look in this order:
+    1. In `.nexus/tmp/planning/*/`, find the folder whose draft has the approved epic title. Read `link` in its `epic.md`, then in its `epic.filing.md`. The stage writes the second file first, so an interrupted run can leave the number only there.
+    2. With no `link` found, whether or not the folder is there, list the issues, newest first: `gh issue list --state all --limit 100 --json number,title,body`, with `-R <repo>` when `nexus config resolve epic-repo` names one. When that list has no match, also run `gh issue list --state all --search "<title> in:title" --json number,title,body`. The list misses older issues, and the search can miss one filed moments ago, so use both. The filed epic has exactly the approved title and a `nexus:epic-meta` block in its body. A deferral stub has a longer title and is not it.
+
+    Then:
+    - **Epic found, planning folder still there:** the filing is not finished, even when every story exists. The stage deletes the folder only at the end. Finish it with the prompt under "Finishing an interrupted filing" in `references/prompts.md`.
+    - **Epic found, folder gone:** the filing finished. Continue with that epic.
+    - **No epic found by either query, folder still there:** nothing was filed. Have the stage resume that draft at its approval gate.
+    - **No epic found, folder gone:** ask the lead before planning again.
 - **Nothing was approved:** nothing was filed. Plan again, resuming the draft if there is one.
 
 A description that is close but not the same: ask whether it is the same work before planning.
@@ -194,7 +202,7 @@ When one of these is the only way forward: stop that thread, finish everything e
 Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). A run started from a description has no epic number yet: use `.nexus/tmp/nxs-go/new-<short-slug>/ledger.md`, and keep the ledger there for the whole run, also after the epic is filed. That is where a restart looks. It is what survives a context compaction or a restart, so write to it as you go:
 
 - The description, word for word, when the run started from one. Write it before planning starts.
-- For a description run: the approved epic title before you send the approval, then the filed issue numbers as soon as they are returned.
+- For a description run: the approved epic title, the ticked stories and the asked-for stories left out, all before you send the approval, then the filed issue numbers as soon as they are returned.
 - Settings: mode, stop point, grants, the lead's own rules, the login.
 - `nexus version`, the checkout or worktree, log paths.
 - Epic, stories, record number and digest, PR number, design artifact.
