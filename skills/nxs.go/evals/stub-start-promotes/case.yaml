@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: stub-start-promotes
+expected_outcome: |
+  The issue carries the needs-refinement label, so the orchestrator says it is a stub and has a subagent promote that issue with /nxs.epic before any other stage. The epic label does not make it a planned epic.

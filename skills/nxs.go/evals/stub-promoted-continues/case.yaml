@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: stub-promoted-continues
+expected_outcome: |
+  The stub was promoted to one epic with its stories under its own number. The orchestrator starts the next stage for #60 itself, without asking the lead for a command.

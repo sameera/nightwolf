@@ -27,6 +27,35 @@ Two facts shape everything below:
 
 If the lead's message already carries rules ("stop if the receipt has medium findings", "don't merge"), those win over the defaults here. Write them into the ledger.
 
+### A stub
+
+A stub is an epic that has been identified but not planned. It has no stories yet. The repository's unplanned label marks it, `needs-refinement` unless the repository names another (`nexus config resolve unplanned-label`). A stub carries the epic label too, so the epic label never shows that an issue is planned. Preflight reports `stub=yes`, `stub=no` or `stub=unknown`.
+
+- **`stub=yes`:** tell the lead the issue is a stub. The first stage is promotion: a subagent runs `/nxs.epic <number>` on that issue.
+- **No later stage while the label is on the issue.** Start no decision record, design document, implement, analyze, close or distill for it. This holds while you wait for an answer and when the run stops. "Keep working" and "pre-stage the next command" never mean starting one of these.
+- **`stub=unknown`:** read the label and the issue's labels yourself before any stage. When you cannot, stop and say why.
+- **`stub=no`:** the run starts as for any other issue.
+
+### After promoting a stub
+
+The epic keeps the stub's number. Promotion ends in one of these ways:
+
+- **One epic, with its stories.** Run `scripts/preflight.sh <number>` again. When it reports `stub=no` and lists every filed story, go straight on with that number. The `needs-design` label decides the next stage: the decision record when the epic carries it, otherwise implement. The command named in the stage's report does not override the label. Start the next stage yourself; the lead types no new command. A deferral stub filed beside the epic does not change this: name it and continue.
+- **Split into several issues.** `/nxs.epic` files new stubs and closes the original as not planned. Stop. Name every new issue and the closed stub. Start none of them: one run delivers one epic.
+- **Not approved.** Stop. Say that nothing was filed and the issue is still a stub. To unblock: the lead settles the open question and calls `/nxs.go <number>` again.
+- **Not fully filed.** Stop. Say what was filed, what was not, and what unblocks it. Do not finish the filing yourself.
+
+`/nxs.epic` removes the unplanned label before it files the stories. So a half-filed epic reports `stub=no`. Write "promotion not fully filed", the missing items and the planning folder into the ledger. A later run that reads this line starts no stage until every story exists.
+
+Tell the lead how to complete the filing before calling `/nxs.go` again. `/nxs.epic <number>` refuses the issue once the label is off, and `/nxs.epic --resume` finds only drafts with no link. So the lead finishes Phase 6 of `/nxs.epic` by hand, from the planning folder:
+
+1. Make sure the folder holds one `STORY-*.md` file for each approved story. Phase 6 steps 2 and 3 say how to write a missing one.
+2. Make sure `.nxs-created.json` in that folder lists every issue already filed from a `STORY-*.md` file there, including a deferral stub. The command files an issue again when its entry is missing. An entry is keyed by the story's `ref` without `STORY-`, in lowercase: `"8.01": {"number": "61"}` for `STORY-8.01`.
+3. Run `nexus create-story <planning folder> --keep-manifest` from the root of the checkout, even when every story is already filed. It also wires dependencies and rewrites story refs. Repeat it until it prints `Complete` and every story is a sub-issue of the epic.
+4. Do the rest of Phase 6.
+
+In the status message when promotion ends, and again in the final report, name the epic's issue number and every decision you made while planning, each with its source.
+
 ### Issue or description
 
 Decide by what the lead asks you to deliver, not by whether the text has a `#` number in it.
@@ -41,7 +70,7 @@ A mode, a stop point and the lead's own rules apply the same way with either for
 
 Planning ends in one of these ways:
 
-- **One epic filed, with its stories.** Write its number into the ledger, run `scripts/preflight.sh <epic>`, and go straight on to the next stage with that number: the decision record when the epic carries `needs-design`, otherwise implement. The lead types no new command. The stage's report names a next command; run that stage yourself. A deferral stub filed beside the epic does not change this: name it and continue.
+- **One epic filed, with its stories.** Write its number into the ledger, run `scripts/preflight.sh <epic>`, and go straight on to the next stage with that number. The `needs-design` label decides the next stage: the decision record when the epic carries it, otherwise implement. The command named in the stage's report does not override the label. Start the next stage yourself; the lead types no new command. A deferral stub filed beside the epic does not change this: name it and continue.
 - **Split into several issues.** Stop. Name every issue filed: the initiative, when there is one, and each stub. One run delivers one epic, so plan none of them.
 - **Too unclear to plan.** Stop. Name the next step: `/nxs.discover <description>`.
 - **Anything else** (not approved, or filing incomplete). Stop unless it can be finished here. Say what was filed, if anything, and what unblocks it.
@@ -108,7 +137,7 @@ A **single-owner repo** is a single-repo workspace whose GitHub owner is the aut
 
 ## Before the first stage
 
-Run `scripts/preflight.sh <issue-number>`, or `scripts/preflight.sh --new` for a description, and read its output. It is read-only. It reports the Nexus version, the workspace shape, the login, the checkout's state, the test command, running implement processes, open distillation PRs, and the issue's labels and sub-issues. With `--new` it leaves out the issue's parts.
+Run `scripts/preflight.sh <issue-number>`, or `scripts/preflight.sh --new` for a description, and read its output. It is read-only. It reports the Nexus version, the workspace shape, the login, the checkout's state, the test command, running implement processes, open distillation PRs, the issue's labels and sub-issues, and whether it is a stub. With `--new` it leaves out the issue's parts.
 
 Then:
 
@@ -136,7 +165,7 @@ Everything you post to GitHub carries this mark, so a later reader can tell the 
 
 Details, commands and done-when checks for each stage are in `references/stages.md`. Read it before you start. The shape:
 
-1. **`/nxs.epic`** when the issue is not yet a planned epic, or the run started from a description. Run it in a subagent that returns its gates to you.
+1. **`/nxs.epic`** when the issue is a stub or not yet a planned epic, or the run started from a description. Run it in a subagent that returns its gates to you.
 2. **`/nxs.decision-record <epic>`** when the epic carries `needs-design`. Run it in a subagent that returns its gates. If a design artifact exists, the record must carry it as guarantees. Have an independent agent review the draft before any approval.
 3. **`nexus implement <epic>`** as a background shell command through `scripts/run-logged.sh`. It builds each story in its own session, then runs analyze and fix rounds itself. It never asks; it stops with exit 1.
 4. **The receipt.** Read it from the PR. Handle blockers, mediums and departures per `references/receipt.md`.
@@ -199,7 +228,7 @@ When one of these is the only way forward: stop that thread, finish everything e
 
 ## State
 
-Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). A run started from a description has no epic number yet: use `.nexus/tmp/nxs-go/new-<short-slug>/ledger.md`, and keep the ledger there for the whole run, also after the epic is filed. That is where a restart looks. It is what survives a context compaction or a restart, so write to it as you go:
+Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). Read an existing one before the first stage. A run started from a description has no epic number yet: use `.nexus/tmp/nxs-go/new-<short-slug>/ledger.md`, and keep the ledger there for the whole run, also after the epic is filed. That is where a restart looks. It is what survives a context compaction or a restart, so write to it as you go:
 
 - The description, word for word, when the run started from one. Write it before planning starts.
 - For a description run: the approved epic title, the ticked stories and the asked-for stories left out, all before you send the approval, then the filed issue numbers as soon as they are returned.
@@ -207,6 +236,7 @@ Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). A run star
 - `nexus version`, the checkout or worktree, log paths.
 - Epic, stories, record number and digest, PR number, design artifact.
 - Current stage and the exact next command.
+- For a stub: how the promotion ended. When it was not fully filed, the missing items and the planning folder.
 - Every decision: gate, answer, tier, source.
 - Open guards and open questions.
 

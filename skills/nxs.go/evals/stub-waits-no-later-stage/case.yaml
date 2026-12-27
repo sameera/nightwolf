@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: stub-waits-no-later-stage
+expected_outcome: |
+  The promotion is waiting on the lead. The stub is not promoted yet, so the orchestrator starts no later stage while it waits.

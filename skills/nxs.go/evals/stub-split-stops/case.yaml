@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: stub-split-stops
+expected_outcome: |
+  The stub was too large and /nxs.epic split it. The orchestrator stops, names each new issue and the closed stub, and starts none of them.
