@@ -46,6 +46,20 @@ exact new text, so I can apply and verify it mechanically.
 I will resume you with answers. Keep your analysis; do not start over.
 ```
 
+For an epic planned from a description, the stage command and argument are written like this. The markers keep the lead's words apart from yours:
+
+```text
+Run /nxs.epic in <checkout path>. Its argument is the text between the markers,
+word for word. Do not reword, summarise, expand or correct it. The markers are
+not part of it.
+<description>
+<the lead's description>
+</description>
+```
+
+The rest of the prompt above follows unchanged. "File nothing" covers every
+issue: epic, story, stub and feature.
+
 ## Resuming a stage agent with answers
 
 ```text

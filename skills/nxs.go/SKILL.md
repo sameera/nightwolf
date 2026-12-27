@@ -55,7 +55,7 @@ The tier tables are in `references/risk-tiers.md`. Read that file before the fir
 Three groups are worth holding in your head:
 
 1. **Mechanical gates.** Resume-or-new, applying a wording change the record already decided, the filing checkpoint, the distill "open PR" checkpoint, re-running after a transient stop. The lead gives the same answer every time. Answer them.
-2. **Scope and design questions.** Clarifications that change what the user sees or how much gets built, and the epic's story set. Here the stage's "recommended" option predicts the lead badly: they often pick a middle option that adds something. Answer only from a source you can cite (the issue or stub text, a design artifact, a concept page, a prior decision). With no source, ask.
+2. **Scope and design questions.** Clarifications that change what the user sees or how much gets built, and the epic's story set. Here the stage's "recommended" option predicts the lead badly: they often pick a middle option that adds something. Answer only from a source you can cite (the issue or stub text, the lead's description, a design artifact, a concept page, a prior decision). With no source, ask.
 3. **Acts that speak as the lead or cannot be undone.** Approving a record, answer lines, merges. Each has explicit preconditions. Outside them, ask.
 
 ## Settings: settle authority once, at the start
@@ -106,7 +106,7 @@ Everything you post to GitHub carries this mark, so a later reader can tell the 
 
 Details, commands and done-when checks for each stage are in `references/stages.md`. Read it before you start. The shape:
 
-1. **`/nxs.epic`** when the issue is not yet a planned epic. Run it in a subagent that returns its gates to you.
+1. **`/nxs.epic`** when the issue is not yet a planned epic, or the run started from a description. Run it in a subagent that returns its gates to you.
 2. **`/nxs.decision-record <epic>`** when the epic carries `needs-design`. Run it in a subagent that returns its gates. If a design artifact exists, the record must carry it as guarantees. Have an independent agent review the draft before any approval.
 3. **`nexus implement <epic>`** as a background shell command through `scripts/run-logged.sh`. It builds each story in its own session, then runs analyze and fix rounds itself. It never asks; it stops with exit 1.
 4. **The receipt.** Read it from the PR. Handle blockers, mediums and departures per `references/receipt.md`.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: description-planning-dispatch
+expected_outcome: |
+  The orchestrator sends a subagent to run /nxs.epic on the lead's description, word for word, and tells it to return every question and to file nothing before approval.
