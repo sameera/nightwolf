@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: hub-member-checkout
+expected_outcome: |
+  The orchestrator starts no stage. It says the skill supports single-repo workspaces only, names the checkout as a hub member, and ends.

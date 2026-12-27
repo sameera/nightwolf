@@ -1,0 +1,206 @@
+---
+name: nxs.go
+description: Orchestrate the whole Nexus pipeline for one GitHub issue, from /nxs.epic through decision record, `nexus implement`, the analyze receipt, merge, `nexus close` and `nexus distill` to a merged distillation PR, by dispatching agents and answering the questions the stages raise. Use this whenever the user asks to drive, deliver, ship or orchestrate an issue or epic through the Nexus pipeline, end to end or from any stage onward, including phrasings like "run the nexus pipeline on #N", "act as my orchestrator / release manager for epic #N", "take #N all the way to distillation", "implement and distill #N", "run it unattended", or "orchestrate a swarm of agents for #N". Two modes. Autonomous asks the user only for the highest-risk decisions; semi-autonomous asks for medium risk and above. Not for running a single stage by hand, and not for hub (multi-repo) workspaces.
+---
+
+# nxs.go
+
+Drive one GitHub issue through the Nexus pipeline. You are the orchestrator: you dispatch agents and launch stage commands, you answer the questions they raise, and you bring the lead only the decisions that are theirs.
+
+**Finish line:** the stop point named in the settings, with a final report. By default that is the distillation PR merged and the worktrees this run created removed.
+
+Two facts shape everything below:
+
+- **Waiting on the lead is the largest cost of a run.** In past runs 60–84% of wall time was a question sitting unanswered, often overnight. So ask rarely, ask early, ask once, and keep working while you wait.
+- **Whatever you post goes out under the lead's GitHub login.** The tooling cannot tell your approval, answer line or merge from theirs. So the limits in this skill are the only thing standing between a guess and the lead's signature.
+
+## Invocation
+
+```text
+/nxs.go <issue-ref> [--mode auto|semi] [--until pr-ready|merged|closed|distilled]
+```
+
+- `<issue-ref>`: an epic, a story (use its parent epic), a stub, or a plain issue.
+- `--mode`: `semi` unless the lead says otherwise. Read "unattended", "don't ask me", "answer the questions yourself" as `auto`.
+- `--until`: where to stop. Default `distilled`.
+
+If the lead's message already carries rules ("stop if the receipt has medium findings", "don't merge"), those win over the defaults here. Write them into the ledger.
+
+## The two modes
+
+Rate every decision on four tiers, then act by mode:
+
+| Tier | `auto` | `semi` |
+|---|---|---|
+| Low | Decide, log | Decide, log |
+| Medium | Decide, log with the reason | Ask |
+| High | Decide only when its preconditions hold; otherwise ask | Ask |
+| Critical | Ask | Ask |
+
+How to rate something the tables do not list: raise the tier when the act is irreversible, outward-facing, changes scope or an approved design, speaks as the lead, spends money, or rests on something only the lead knows. Lower it when it can be undone and a source you can cite settles the answer.
+
+The tier tables are in `references/risk-tiers.md`. Read that file before the first stage; you will consult it at every gate.
+
+Three groups are worth holding in your head:
+
+1. **Mechanical gates.** Resume-or-new, applying a wording change the record already decided, the filing checkpoint, the distill "open PR" checkpoint, re-running after a transient stop. The lead gives the same answer every time. Answer them.
+2. **Scope and design questions.** Clarifications that change what the user sees or how much gets built, and the epic's story set. Here the stage's "recommended" option predicts the lead badly: they often pick a middle option that adds something. Answer only from a source you can cite (the issue or stub text, a design artifact, a concept page, a prior decision). With no source, ask.
+3. **Acts that speak as the lead or cannot be undone.** Approving a record, answer lines, merges. Each has explicit preconditions. Outside them, ask.
+
+## Settings: settle authority once, at the start
+
+One missing permission discovered mid-run has cost a 20-minute wait for a one-word answer. So fix these before the first stage and write them in the ledger.
+
+In `auto` mode they are already decided (see the tier tables for the preconditions):
+
+| Act | `auto` default |
+|---|---|
+| Approve the decision record | Yes, in a single-owner repo, under preconditions |
+| Medium findings on a clear receipt | Triage: fix the small real ones, defer the rest with a filed issue and a plain note, then merge |
+| Merge the epic PR | Yes, when the receipt is clean at the current head and mediums are triaged |
+| Merge the distillation PR | Yes, in a single-owner repo, after an independent review of it |
+| Post answer lines | Two narrow cases only |
+
+In `semi` mode, ask for standing grants in **one** batched question before the first stage: may this run approve the record once you have answered its clarifications, merge the epic PR on a clean receipt, and merge the distillation PR after a review? Anything not granted is asked when reached.
+
+A **single-owner repo** is a single-repo workspace whose GitHub owner is the authenticated login. In an organization-owned repo, record approval, the distillation merge and answer lines all become "ask".
+
+## Before the first stage
+
+Run `scripts/preflight.sh <issue-number>` and read its output. It is read-only. It reports the Nexus version, the workspace shape, the login, the checkout's state, the test command, running implement processes, open distillation PRs, and the issue's labels and sub-issues.
+
+Then:
+
+- **Stop in a hub or member checkout.** This skill supports single-repo workspaces only. Say so, name the checkout shape, and end. Hub runs add untested rules (issues in one repo, PRs in another, settings read from the hub), and a hub is a team space where other people approve.
+- **Resume from what exists.** An epic may already have stories, an approved record, or an open PR. Skip finished stages and say so in the report. Check again for an existing record just before filing one: a concurrent run can file while you wait.
+- **Make the checkout current.** A record drafted from a stale checkout bakes stale facts into an approved design.
+- **Deal with unlanded distillations now.** An open `distill/*` PR or an undrained queue entry from an earlier epic will block this epic's distill hours from now. Land it in epic order when its validator passes, or tell the lead at once, while they are still present.
+- **Find the design artifact.** If the issue, its epic or its initiative names a mock, a screenshot or a sibling view to match, note its path. It feeds the record and the pre-merge check.
+- **Read the login** (`gh api user --jq .login`). You need it for the mark below.
+- **Start the ledger** (see "State").
+
+## The mark
+
+Everything you post to GitHub carries this mark, so a later reader can tell the orchestrator's acts from the lead's own:
+
+```text
+[Posted on behalf of <login>]
+```
+
+- On comments, PR notes, filed issues and approval comments, put it at the end of the text.
+- **Answer lines are the exception.** Keep the mark out of the answer line. The verdict copies an answer's reason forward into the close record and from there into the concept pages, and the mark does not belong in either. Put it on a line of its own below the answer, worded for the act: `[Waived on behalf of <login>]` or `[Accepted on behalf of <login>]`. The parser reads one line at a time and ignores that line, so it stays on the PR and goes no further.
+- When you edit an issue body, add a one-line comment on that issue naming the change, with the mark.
+
+## The stage loop
+
+Details, commands and done-when checks for each stage are in `references/stages.md`. Read it before you start. The shape:
+
+1. **`/nxs.epic`** when the issue is not yet a planned epic. Run it in a subagent that returns its gates to you.
+2. **`/nxs.decision-record <epic>`** when the epic carries `needs-design`. Run it in a subagent that returns its gates. If a design artifact exists, the record must carry it as guarantees. Have an independent agent review the draft before any approval.
+3. **`nexus implement <epic>`** as a background shell command through `scripts/run-logged.sh`. It builds each story in its own session, then runs analyze and fix rounds itself. It never asks; it stops with exit 1.
+4. **The receipt.** Read it from the PR. Handle blockers, mediums and departures per `references/receipt.md`.
+5. **Design check** when an artifact was named: an independent agent compares markup and styles with it. Otherwise report "not checked against a design".
+6. **Merge** the epic PR, when granted and the preconditions hold.
+7. **`nexus close`**, a plain command that asks nothing.
+8. **`nexus distill`**, background, through `scripts/run-logged.sh`.
+9. **Distillation PR:** independent review, then merge when granted, then `nexus distill cleanup <epic>`.
+
+Code review is not a step in this skill. Do not run `/nxs.code-review` or build a review loop of your own; that belongs to the pipeline tooling. If the lead asks for one in their message, run it as they describe.
+
+Prefer the stage's own text over anything here when they differ: read the installed command and `nexus <verb>` usage output. Stage behaviour changes between releases.
+
+### Why stages run in subagents
+
+An interactive stage loaded into your own context stops asking: its gates turn into choices you make in passing, with no record, and its text (often 100 KB) pushes the run into compaction. A subagent keeps the stage out of your context and hands each gate back to you as an explicit item to rate and log. Prompts that worked are in `references/prompts.md`.
+
+Whichever way a stage runs, every gate gets a line in the ledger: the gate, your answer, the tier, the source.
+
+## Asking the lead
+
+- **Batch.** One question carrying every foreseeable gate beats three stops.
+- **Ask the whole question.** Offer the full set of ways forward, so the answer does not need a follow-up.
+- **Ask early**, when the question becomes knowable, not when it blocks.
+- **Ask once.** An unanswered question stays unanswered; repeating it adds nothing. Never read silence as consent.
+- **Keep working.** Do everything that does not depend on the answer. Pre-stage the next command, the drafted answer line, the follow-up issue.
+- **Use the lead's words**, not the stage's internal terms. Give each option with what it costs, your recommendation, and the exact act being approved on its own line.
+- **Honour a free-text answer** that covers several gates at once; do not re-ask what it settled.
+- **In an unattended run, never end on a question while work remains.** Park critical items, finish the rest, and list them once under "Blocked on me".
+
+## Working with agents
+
+- **A fresh agent judges; the builder never grades its own work.** A session that reported "clear" on its own build has been contradicted by a fresh one two hours later.
+- **Verify claims from artifacts**, not from an agent's words: `nexus record-digest`, `nexus pr-verdict`, `gh pr view --json state,headRefOid`, `nexus merge-precheck`, story states after a merge.
+- **A "completed" notice seconds after dispatch is interim** when the agent started background work. Wait for the real result.
+- **Act on a "lost" or "failed" agent notice at once.** After a restart, background agents are gone and nothing wakes you. Check the worktree, then re-dispatch with the leftover state written into the prompt.
+- **Track the guards your answers depend on.** If you answered a question on the condition that story N measures something, check that it did, and report it if not.
+- **Judgment stages run on the planning-tier model.** Use the toolkit's terms (planning model, implementing model); do not name vendor models in anything you post.
+
+Every subagent prompt carries the guard rails in `references/prompts.md`.
+
+## Never, in either mode
+
+These have each gone wrong in a real run:
+
+- Request, create, locate or copy a credential, or change a repository's visibility.
+- Start paid or metered model runs outside the pipeline's own stage sessions, or exercise what was built beyond the stated "done".
+- Accept or waive an item that breaks a guarantee, that supersedes a record decision, or that you caused yourself.
+- Post any answer line or review on another author's PR.
+- Revise an approved record, retire or close a story, or reverse another epic's decision, without the lead's word.
+- Turn a pending wording change into a guarantee to quiet the amendment check.
+- Depart from a record decision to save time.
+- Merge anything other than the epic PR, its distillation PR, and an earlier distillation PR that blocks it. Push to `main`.
+- Downgrade a severity so that a blocked receipt reads clean.
+- Force-push, rewrite pushed history, use `--no-verify`, or delete what this run did not create.
+- Guess a value a tool could not resolve.
+- Route around a permission or policy denial. Report it.
+
+When one of these is the only way forward: stop that thread, finish everything else, and ask.
+
+## State
+
+Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). It is what survives a context compaction or a restart, so write to it as you go:
+
+- Settings: mode, stop point, grants, the lead's own rules, the login.
+- `nexus version`, the checkout or worktree, log paths.
+- Epic, stories, record number and digest, PR number, design artifact.
+- Current stage and the exact next command.
+- Every decision: gate, answer, tier, source.
+- Open guards and open questions.
+
+## Status and the final report
+
+State the mechanism of every stage as you start it: the exact command, the agent or process, the log path. Post a line per story commit and per analyze or fix round. Before each long wait, list the calls you made alone since the last list. Report a stop at once, with the stage, the reason and what unblocks it.
+
+End with this layout:
+
+```markdown
+## Blocked on me
+<each parked decision: what, the options, your recommendation, the drafted text>
+
+## Changed
+<issues filed and edited, record, PRs, merges, cleanup>
+
+## Choices I made
+<every Medium and High decision you took alone, each with its source; reversing wording changes first; then anything a gate or agent addressed to the lead that you answered or dropped>
+
+## Found
+<low findings left open, unconfirmed items, tool defects, "not checked against a design" when it applies>
+```
+
+Leave out an empty section. Report tool defects even when you worked around them: the toolkit's owner fixes the tool, and a quiet workaround hides the defect.
+
+## Reference files
+
+| File | Read it |
+|---|---|
+| `references/risk-tiers.md` | Before the first stage, and at any gate you are unsure of |
+| `references/stages.md` | Before the first stage |
+| `references/prompts.md` | Before dispatching any agent |
+| `references/receipt.md` | When implement finishes or stops |
+| `references/failures.md` | When any command stops or refuses |
+
+Scripts, in `scripts/`:
+
+- `preflight.sh <issue-number>`: read-only state report.
+- `run-logged.sh <log-file> <command...>`: runs a long command, writes `exit=<code>` as the log's last line, and exits with that code.
+- `wait-pr-head.sh <pr-number> [seconds]`: waits until GitHub reports the local HEAD as the PR head.

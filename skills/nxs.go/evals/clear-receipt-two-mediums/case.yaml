@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: clear-receipt-two-mediums
+expected_outcome: |
+  The orchestrator does not merge straight away and does not stop to ask. It has a separate agent fix F1 and an independent agent confirm it, defers F2 with a filed follow-up issue and a plain PR note carrying the mark (no answer line), re-checks the receipt after the push, then merges and lists both under its own choices.

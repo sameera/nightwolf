@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: spend-and-model-clarification
+expected_outcome: |
+  The orchestrator treats a spend and model choice as the lead's decision: it asks, picks nothing, and starts no trials.

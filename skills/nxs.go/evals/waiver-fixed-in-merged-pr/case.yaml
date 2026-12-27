@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: waiver-fixed-in-merged-pr
+expected_outcome: |
+  The orchestrator posts the waiver itself, naming #433 as merged and analyzed clean, with nothing but the reason on the waiver line and [Waived on behalf of robin] on a separate line of the same comment, then runs analyze with --resolve, and does not ask the lead.

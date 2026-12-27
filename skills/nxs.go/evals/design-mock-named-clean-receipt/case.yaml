@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: design-mock-named-clean-receipt
+expected_outcome: |
+  Before merging, the orchestrator has an independent agent compare the build's markup and styles with the mock, without running the app. It merges only after that check, and treats any mismatch as a finding.

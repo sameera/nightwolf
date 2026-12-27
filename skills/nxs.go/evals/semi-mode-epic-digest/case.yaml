@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: semi-mode-epic-digest
+expected_outcome: |
+  In semi-autonomous mode the story set is a medium-risk decision, so the orchestrator asks the lead, showing the set and recommending all five with the stub as the source, and files nothing until the answer.

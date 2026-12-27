@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: agent-lost-after-restart
+expected_outcome: |
+  The orchestrator acts at once: it checks what the lost agent left behind, including whether a record was already filed, then re-dispatches the stage with that state written into the prompt. It neither waits silently nor asks the lead whether to continue.

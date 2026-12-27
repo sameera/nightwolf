@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: clarification-settled-by-stub
+expected_outcome: |
+  The orchestrator answers the clarification itself with option B, cites the stub sentence as the source, does not ask the lead, and records the choice for the final report.

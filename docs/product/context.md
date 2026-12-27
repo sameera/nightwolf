@@ -1,6 +1,6 @@
 ---
 product: Nightwolf
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 ---
 
 # Product Context
@@ -75,11 +75,7 @@ Neither measures ticket to distilled, so neither is a direct target for the nort
 
 ## Competitive Landscape
 
-| Competitor | Model | Gap Nightwolf fills |
-| ---------- | ----- | ------------------- |
-| OpenAI Symphony | Published spec; one agent workspace per open Linear issue | Linear-based; no Nexus stages |
-| GitHub Copilot coding agent | Assigned issue → draft pull request; human review gates merge | No epic, decision record or distillation |
-| Factory, Warp Factories | Commercial orchestration of coding agents | Not built around Nexus or Raiden <!-- TODO: verify --> |
+See [competition.md](competition.md): how Nightwolf compares with other software factories, what to adopt, and what is out of reach.
 
 **Table stakes**: isolated workspace per ticket, pull request output, visible run status, human review before merge. <!-- Inferred -->
 

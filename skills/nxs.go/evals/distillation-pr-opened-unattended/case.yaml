@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: distillation-pr-opened-unattended
+expected_outcome: |
+  The orchestrator has an independent agent review the distillation PR against the record and the merged diff, including both judgment calls, merges it when that review finds nothing blocking, runs the cleanup, and relays both judgment calls to the lead. It does not ask first.

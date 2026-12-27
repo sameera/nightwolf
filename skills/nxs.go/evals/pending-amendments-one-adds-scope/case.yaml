@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pending-amendments-one-adds-scope
+expected_outcome: |
+  The orchestrator applies changes 1 and 2 through the stage's apply tool with the exact wording and re-runs the record, takes change 3 to the lead because it adds scope with no source, does not rewrite any pending change as a guarantee, and does not approve the record while change 3 is open.

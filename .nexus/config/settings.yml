@@ -1,4 +1,6 @@
 # seeded by /nxs.setup — classification probe unavailable (no GitHub repo yet); safe defaults, review when online
 github:
   classification: labels
+  features: types
+  feature-type: Feature
   project: none
