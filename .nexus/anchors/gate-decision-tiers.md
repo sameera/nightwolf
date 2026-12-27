@@ -1,6 +1,6 @@
 ---
 concept: gate-decision-tiers
-source_sha: 0ea8ed41408a85f1be36c024ed3d149fba304a96
+source_sha: 35bc4e868bfc346fc279bcc24e3e64f8dcb8602c
 generated: 2026-12-27
 ---
 
@@ -10,8 +10,8 @@ generated: 2026-12-27
 # Code Anchors: Gate Decision Tiers
 
 - `skills/nxs.go/references/risk-tiers.md` — the tier tables, the cited-source definition and the new-feature row (#6)
-- `skills/nxs.go/SKILL.md` — the two modes and how to rate an unlisted decision (#6)
-- `skills/nxs.go/references/stages.md` — the tier of each epic-stage gate (#6)
+- `skills/nxs.go/SKILL.md` — the two modes and how to rate an unlisted decision (#11)
+- `skills/nxs.go/references/stages.md` — the tier of each epic-stage gate (#11)
 - `skills/nxs.go/evals/description-epic-digest/prompt.md` — eval: the description decides the story set (#6)
 - `skills/nxs.go/evals/description-epic-question/prompt.md` — eval: a scope question with no source goes to the lead (#6)
 - `skills/nxs.go/evals/description-epic-unapproved/prompt.md` — eval: a brand-new feature with no source is not approved (#6)
