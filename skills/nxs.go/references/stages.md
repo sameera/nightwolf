@@ -36,6 +36,8 @@ The `nexus epic`, `nexus decision-record` and `nexus analyze` verbs open an inte
 | Clarifications | Low, High or Critical, by what the options change |
 | Approval digest | Medium. Tick what the issue, stub or description names; untick unsourced model additions |
 
+**A description that does not end in one epic:** a split files stubs, and an underspecified intent files nothing and names `/nxs.discover`. Both end the run. See "After planning a description" in `SKILL.md`.
+
 **Done when:** the epic and one issue per story are filed, and the epic carries `needs-design` (complexity M and above) or goes straight to implementation (size S skips the record).
 
 ## 2. `/nxs.decision-record`

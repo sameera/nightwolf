@@ -58,7 +58,13 @@ not part of it.
 ```
 
 The rest of the prompt above follows unchanged. "File nothing" covers every
-issue: epic, story, stub and feature.
+issue: epic, story, stub and feature. Add this to it:
+
+```text
+Return the drafted epic title with the approval gate. When the stage ends, say how
+it ended: one epic filed (its number and its stories), split (every issue filed),
+underspecified (the discovery command), or stopped (what was filed, if anything).
+```
 
 ## Resuming a stage agent with answers
 

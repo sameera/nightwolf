@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: description-unclear-stops
+expected_outcome: |
+  The description is too unclear to plan. The orchestrator stops and names the discovery command to run next.

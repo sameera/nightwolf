@@ -37,6 +37,28 @@ Decide by what the lead asks you to deliver, not by whether the text has a `#` n
 
 A mode, a stop point and the lead's own rules apply the same way with either form. They are run settings, so take them out of the description. Keep the rest of the lead's words as written.
 
+### After planning a description
+
+Planning ends in one of these ways:
+
+- **One epic filed, with its stories.** Write its number into the ledger, run `scripts/preflight.sh <epic>`, and go straight on to the next stage with that number: the decision record when the epic carries `needs-design`, otherwise implement. The lead types no new command. The stage's report names a next command; run that stage yourself. A deferral stub filed beside the epic does not change this: name it and continue.
+- **Split into several issues.** Stop. Name every issue filed: the initiative, when there is one, and each stub. One run delivers one epic, so plan none of them.
+- **Too unclear to plan.** Stop. Name the next step: `/nxs.discover <description>`.
+- **Anything else** (not approved, or filing incomplete). Stop unless it can be finished here. Say what was filed, if anything, and what unblocks it.
+
+In the status message when planning ends, and again in the final report, name the epic's issue number and every decision you made while planning, each with its source.
+
+### Starting again with the same description
+
+Before any planning, read the description in each `.nexus/tmp/nxs-go/*/ledger.md`. When one holds this description word for word, continue that run. Never plan it a second time.
+
+- **The ledger names a filed epic:** continue with that epic from its current stage.
+- **The ledger names the issues of a split:** name them again and stop.
+- **Approval was sent, but no number is recorded:** the filing may have happened. Read `link` in `.nexus/tmp/planning/*/epic.md`. With the folder gone, search the issues for the approved epic title (`gh issue list --state all --search "<title> in:title"`). A filed epic is the one to use. When its stories are incomplete, have the stage finish the filing from the kept folder; it reuses what was filed.
+- **Nothing was approved:** nothing was filed. Plan again, resuming the draft if there is one.
+
+A description that is close but not the same: ask whether it is the same work before planning.
+
 ## The two modes
 
 Rate every decision on four tiers, then act by mode:
@@ -169,9 +191,10 @@ When one of these is the only way forward: stop that thread, finish everything e
 
 ## State
 
-Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). A run started from a description has no epic number yet: use `.nexus/tmp/nxs-go/new-<short-slug>/ledger.md`. It is what survives a context compaction or a restart, so write to it as you go:
+Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). A run started from a description has no epic number yet: use `.nexus/tmp/nxs-go/new-<short-slug>/ledger.md`, and keep the ledger there for the whole run, also after the epic is filed. That is where a restart looks. It is what survives a context compaction or a restart, so write to it as you go:
 
-- The description, word for word, when the run started from one.
+- The description, word for word, when the run started from one. Write it before planning starts.
+- For a description run: the approved epic title before you send the approval, then the filed issue numbers as soon as they are returned.
 - Settings: mode, stop point, grants, the lead's own rules, the login.
 - `nexus version`, the checkout or worktree, log paths.
 - Epic, stories, record number and digest, PR number, design artifact.
@@ -198,6 +221,8 @@ End with this layout:
 ## Found
 <low findings left open, unconfirmed items, tool defects, "not checked against a design" when it applies>
 ```
+
+A run started from a description names the epic's issue number in its progress lines and in this report, and lists its planning decisions under "Choices I made", Low ones included.
 
 Leave out an empty section. Report tool defects even when you worked around them: the toolkit's owner fixes the tool, and a quiet workaround hides the defect.
 
