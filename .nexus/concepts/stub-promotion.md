@@ -29,7 +29,7 @@ Promotion ends in one of four ways:
 1. No later stage starts while the issue carries the unplanned label, including while the run waits for an answer.
 2. The run recognises a stub by the label name the repository configures.
 3. When the state check cannot classify the issue, the run reads the labels itself before any stage. If it cannot read them, it stops.
-4. After a partial filing, no later stage starts until every story exists, even though the unplanned label is already gone.
+4. When the ledger records a partial promotion, no later stage starts until every story exists. The ledger is local, so a run from another checkout does not see that record and can start a later stage.
 5. The run never completes a partial promotion filing itself.
 6. The run starts none of the issues that a split creates.
 

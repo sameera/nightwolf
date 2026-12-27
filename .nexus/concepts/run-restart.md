@@ -13,18 +13,18 @@ A lead can restart an interrupted description-started run by giving the same des
 
 ## How It Works
 
-The ledger is the run's local record of its settings, decisions and current stage. Before planning, the run compares the new description with the one in each ledger. An exact match continues that run. For a close match, the run asks whether it is the same work.
+The ledger is the run's local record of its settings, decisions and current stage. Every run reads an existing ledger before its first stage. A run started from a description also compares its description with the one in each ledger before planning. An exact match continues that run. For a close match, the run asks whether it is the same work.
 
 A ledger that names a filed epic continues from that epic's current stage. If its planning draft still exists, the run finishes the filing first. A ledger that names a split lists those issues again and stops.
 
 An interruption can fall between approval and recording the epic number. The run then looks for the approved title in the planning drafts, and after that in the repository's issues.
 
-A planning draft that still exists beside a filed epic means the filing is unfinished. The run finishes that filing and does not plan again. A draft with no filed epic returns to its approval gate. When neither exists after approval was sent, the run asks the lead.
+In a description-started run, a planning draft that still exists beside a filed epic means the filing is unfinished. The run finishes that filing and does not plan again. A draft with no filed epic returns to its approval gate. When neither exists after approval was sent, the run asks the lead.
 
 ## Key Invariants
 
-1. The ledger holds the description word for word before planning starts.
-2. The ledger holds the approved epic title and the story choices before the approval is sent.
+1. In a description-started run, the ledger holds the description word for word before planning starts.
+2. In a description-started run, the ledger holds the approved epic title and the story choices before the approval is sent.
 3. The ledger keeps its place for the whole run, also after the epic is filed.
 4. Finishing an interrupted filing never creates a second epic issue.
 5. The search for a filed epic uses both the recent issue list and a title search before it concludes that none exists.
