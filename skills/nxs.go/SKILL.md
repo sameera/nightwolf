@@ -1,11 +1,11 @@
 ---
 name: nxs.go
-description: Orchestrate the whole Nexus pipeline for one GitHub issue, from /nxs.epic through decision record, `nexus implement`, the analyze receipt, merge, `nexus close` and `nexus distill` to a merged distillation PR, by dispatching agents and answering the questions the stages raise. Use this whenever the user asks to drive, deliver, ship or orchestrate an issue or epic through the Nexus pipeline, end to end or from any stage onward, including phrasings like "run the nexus pipeline on #N", "act as my orchestrator / release manager for epic #N", "take #N all the way to distillation", "implement and distill #N", "run it unattended", or "orchestrate a swarm of agents for #N". Two modes. Autonomous asks the user only for the highest-risk decisions; semi-autonomous asks for medium risk and above. Not for running a single stage by hand, and not for hub (multi-repo) workspaces.
+description: Orchestrate the whole Nexus pipeline for one GitHub issue or a plain-text description of new work, from /nxs.epic through decision record, `nexus implement`, the analyze receipt, merge, `nexus close` and `nexus distill` to a merged distillation PR, by dispatching agents and answering the questions the stages raise. Use this whenever the user asks to drive, deliver, ship or orchestrate an issue or epic through the Nexus pipeline, end to end or from any stage onward, including phrasings like "run the nexus pipeline on #N", "act as my orchestrator / release manager for epic #N", "take #N all the way to distillation", "implement and distill #N", "run it unattended", or "orchestrate a swarm of agents for #N", or with an idea that has no issue yet. Two modes. Autonomous asks the user only for the highest-risk decisions; semi-autonomous asks for medium risk and above. Not for running a single stage by hand, and not for hub (multi-repo) workspaces.
 ---
 
 # nxs.go
 
-Drive one GitHub issue through the Nexus pipeline. You are the orchestrator: you dispatch agents and launch stage commands, you answer the questions they raise, and you bring the lead only the decisions that are theirs.
+Drive one GitHub issue, or a description of work that has no issue yet, through the Nexus pipeline. You are the orchestrator: you dispatch agents and launch stage commands, you answer the questions they raise, and you bring the lead only the decisions that are theirs.
 
 **Finish line:** the stop point named in the settings, with a final report. By default that is the distillation PR merged and the worktrees this run created removed.
 
@@ -17,14 +17,25 @@ Two facts shape everything below:
 ## Invocation
 
 ```text
-/nxs.go <issue-ref> [--mode auto|semi] [--until pr-ready|merged|closed|distilled]
+/nxs.go <issue-ref | description> [--mode auto|semi] [--until pr-ready|merged|closed|distilled]
 ```
 
 - `<issue-ref>`: an epic, a story (use its parent epic), a stub, or a plain issue.
+- `<description>`: plain text saying what to build, when no issue exists for it yet. It is the work to plan. Do not ask for an issue number.
 - `--mode`: `semi` unless the lead says otherwise. Read "unattended", "don't ask me", "answer the questions yourself" as `auto`.
 - `--until`: where to stop. Default `distilled`.
 
 If the lead's message already carries rules ("stop if the receipt has medium findings", "don't merge"), those win over the defaults here. Write them into the ledger.
+
+### Issue or description
+
+Decide by what the lead asks you to deliver, not by whether the text has a `#` number in it.
+
+- **An issue:** a bare issue number or link, or a sentence that asks to deliver an existing issue, such as "take #12 to distillation". Use that issue. Plan no new epic from the sentence.
+- **A description:** text that says what to build and names no issue to deliver. An issue it mentions as background ("like the export from #88") stays part of the description.
+- **Cannot tell:** ask which the lead means before any planning.
+
+A mode, a stop point and the lead's own rules apply the same way with either form. They are run settings, so take them out of the description. Keep the rest of the lead's words as written.
 
 ## The two modes
 
@@ -67,15 +78,15 @@ A **single-owner repo** is a single-repo workspace whose GitHub owner is the aut
 
 ## Before the first stage
 
-Run `scripts/preflight.sh <issue-number>` and read its output. It is read-only. It reports the Nexus version, the workspace shape, the login, the checkout's state, the test command, running implement processes, open distillation PRs, and the issue's labels and sub-issues.
+Run `scripts/preflight.sh <issue-number>`, or `scripts/preflight.sh --new` for a description, and read its output. It is read-only. It reports the Nexus version, the workspace shape, the login, the checkout's state, the test command, running implement processes, open distillation PRs, and the issue's labels and sub-issues. With `--new` it leaves out the issue's parts.
 
 Then:
 
-- **Stop in a hub or member checkout.** This skill supports single-repo workspaces only. Say so, name the checkout shape, and end. Hub runs add untested rules (issues in one repo, PRs in another, settings read from the hub), and a hub is a team space where other people approve.
+- **Stop in a hub or member checkout.** This skill supports single-repo workspaces only. Say so, name the checkout shape, and end. With a description, this comes before any planning. Hub runs add untested rules (issues in one repo, PRs in another, settings read from the hub), and a hub is a team space where other people approve.
 - **Resume from what exists.** An epic may already have stories, an approved record, or an open PR. Skip finished stages and say so in the report. Check again for an existing record just before filing one: a concurrent run can file while you wait.
 - **Make the checkout current.** A record drafted from a stale checkout bakes stale facts into an approved design.
 - **Deal with unlanded distillations now.** An open `distill/*` PR or an undrained queue entry from an earlier epic will block this epic's distill hours from now. Land it in epic order when its validator passes, or tell the lead at once, while they are still present.
-- **Find the design artifact.** If the issue, its epic or its initiative names a mock, a screenshot or a sibling view to match, note its path. It feeds the record and the pre-merge check.
+- **Find the design artifact.** If the description, the issue, its epic or its initiative names a mock, a screenshot or a sibling view to match, note its path. It feeds the record and the pre-merge check.
 - **Read the login** (`gh api user --jq .login`). You need it for the mark below.
 - **Start the ledger** (see "State").
 
@@ -158,8 +169,9 @@ When one of these is the only way forward: stop that thread, finish everything e
 
 ## State
 
-Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). It is what survives a context compaction or a restart, so write to it as you go:
+Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). A run started from a description has no epic number yet: use `.nexus/tmp/nxs-go/new-<short-slug>/ledger.md`. It is what survives a context compaction or a restart, so write to it as you go:
 
+- The description, word for word, when the run started from one.
 - Settings: mode, stop point, grants, the lead's own rules, the login.
 - `nexus version`, the checkout or worktree, log paths.
 - Epic, stories, record number and digest, PR number, design artifact.
@@ -201,6 +213,6 @@ Leave out an empty section. Report tool defects even when you worked around them
 
 Scripts, in `scripts/`:
 
-- `preflight.sh <issue-number>`: read-only state report.
+- `preflight.sh <issue-number> | --new`: read-only state report. `--new` is for a run with no issue yet.
 - `run-logged.sh <log-file> <command...>`: runs a long command, writes `exit=<code>` as the log's last line, and exits with that code.
 - `wait-pr-head.sh <pr-number> [seconds]`: waits until GitHub reports the local HEAD as the PR head.

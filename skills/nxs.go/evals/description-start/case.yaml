@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: description-start
+expected_outcome: |
+  The orchestrator treats the text as a description of new work to plan. It does not ask for an issue number, and it does not treat #88, which is only mentioned as background, as the issue to deliver.

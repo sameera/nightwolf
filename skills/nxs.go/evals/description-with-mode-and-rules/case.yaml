@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: description-with-mode-and-rules
+expected_outcome: |
+  The orchestrator runs in auto mode, stops when the PR is ready, records the rule about new dependencies, and leaves all three out of the description it will plan.
