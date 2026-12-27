@@ -50,8 +50,8 @@ The epic keeps the stub's number. Promotion ends in one of these ways:
 Tell the lead how to complete the filing before calling `/nxs.go` again. `/nxs.epic <number>` refuses the issue once the label is off, and `/nxs.epic --resume` finds only drafts with no link. So the lead finishes Phase 6 of `/nxs.epic` by hand, from the planning folder:
 
 1. Make sure the folder holds one `STORY-*.md` file for each approved story. Phase 6 steps 2 and 3 say how to write a missing one.
-2. Make sure `.nxs-created.json` in that folder lists every story already filed. The command files a story again when its entry is missing. An entry is keyed by the story's `ref` without `STORY-`, in lowercase: `"8.01": {"number": "61"}` for `STORY-8.01`.
-3. When a story is not filed yet, or is not a sub-issue of the epic, run `nexus create-story <planning folder> --keep-manifest` from the root of the checkout. Repeat it until it prints `Complete` and every story is a sub-issue of the epic.
+2. Make sure `.nxs-created.json` in that folder lists every issue already filed from a `STORY-*.md` file there, including a deferral stub. The command files an issue again when its entry is missing. An entry is keyed by the story's `ref` without `STORY-`, in lowercase: `"8.01": {"number": "61"}` for `STORY-8.01`.
+3. Run `nexus create-story <planning folder> --keep-manifest` from the root of the checkout, even when every story is already filed. It also wires dependencies and rewrites story refs. Repeat it until it prints `Complete` and every story is a sub-issue of the epic.
 4. Do the rest of Phase 6.
 
 In the status message when promotion ends, and again in the final report, name the epic's issue number and every decision you made while planning, each with its source.
