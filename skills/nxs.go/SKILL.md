@@ -47,13 +47,12 @@ The epic keeps the stub's number. Promotion ends in one of these ways:
 
 `/nxs.epic` removes the unplanned label before it files the stories. So a half-filed epic reports `stub=no`. Write "promotion not fully filed", the missing items and the planning folder into the ledger. A later run that reads this line starts no stage until every story exists.
 
-Tell the lead how to complete the filing before calling `/nxs.go` again. `/nxs.epic <number>` refuses the issue once the label is off, and `/nxs.epic --resume` finds only drafts with no link. The remedy depends on what the planning folder holds:
+Tell the lead how to complete the filing before calling `/nxs.go` again. `/nxs.epic <number>` refuses the issue once the label is off, and `/nxs.epic --resume` finds only drafts with no link. So the lead finishes Phase 6 of `/nxs.epic` by hand, from the planning folder:
 
-- **The `STORY-*.md` files are there, and `.nxs-created.json` lists every story already filed.** The lead runs `nexus create-story <planning folder> --keep-manifest` from the root of the checkout. It skips the listed stories, files the rest and wires their dependencies. If it prints `INCOMPLETE`, the lead fixes the cause it names and runs it again. When no story is filed yet, the same command works without `.nxs-created.json`.
-- **A filed story is not in `.nxs-created.json`, or that file is gone.** The command would file that story again. The lead first adds `"<ref>": {"number": "<issue number>"}` for each such story to the JSON object in that file. `<ref>` is the `ref` in the story's `STORY-*.md` file. Then the lead runs the command.
-- **There are no `STORY-*.md` files.** The command files nothing and still exits zero. The lead completes Phase 6 of `/nxs.epic` from step 3, using the kept folder.
-
-`nexus create-story` files only the stories. Name anything else in Phase 6 that is still left: assets, the feature page entry, a deferral stub, and removing the folder.
+1. Make sure the folder holds one `STORY-*.md` file for each approved story. Phase 6 steps 2 and 3 say how to write a missing one.
+2. Make sure `.nxs-created.json` in that folder lists every story already filed. The command files a story again when its entry is missing. An entry is keyed by the story's `ref` without `STORY-`, in lowercase: `"8.01": {"number": "61"}` for `STORY-8.01`.
+3. When a story is not filed yet, or is not a sub-issue of the epic, run `nexus create-story <planning folder> --keep-manifest` from the root of the checkout. Repeat it until it prints `Complete` and every story is a sub-issue of the epic.
+4. Do the rest of Phase 6.
 
 In the status message when promotion ends, and again in the final report, name the epic's issue number and every decision you made while planning, each with its source.
 
