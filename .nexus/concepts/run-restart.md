@@ -1,8 +1,8 @@
 ---
 title: "Run Restart"
 aliases: [restart, resume a run, run ledger, interrupted filing, duplicate epic]
-touches: [description-started-run]
-last_updated_by: "#2"
+touches: [description-started-run, stub-promotion]
+last_updated_by: "#8"
 status: active
 verification: verified
 ---
@@ -33,8 +33,12 @@ A planning draft that still exists beside a filed epic means the filing is unfin
 ## Integration Points
 
 - [description-started-run](description-started-run.md) — Supplies the description that identifies the run, and takes over again once the filed epic is known.
+- [stub-promotion](stub-promotion.md) — Records a partial promotion in the ledger. The procedure that finishes an interrupted filing does not apply to it; the lead completes that filing.
 
 ## Decision Log
 
 ### 2026-12-27 — #2 — A restart matches the description, then the approved title
 A restart has only the description, and the filed epic does not carry it. The ledger therefore stays where the run first wrote it and is matched on the description. The approved title is written down before approval, so the run can search by it when no number was recorded. Refuted alternatives: move the ledger under the epic number once it is known, or write the description onto the epic issue.
+
+### 2026-12-27 — #8 — Reciprocal link from stub-promotion
+The ledger now also records a partial stub promotion. The procedure that finishes an interrupted filing stays limited to runs started from a description.

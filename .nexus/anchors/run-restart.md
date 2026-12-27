@@ -1,6 +1,6 @@
 ---
 concept: run-restart
-source_sha: 0ea8ed41408a85f1be36c024ed3d149fba304a96
+source_sha: 35bc4e868bfc346fc279bcc24e3e64f8dcb8602c
 generated: 2026-12-27
 ---
 
@@ -9,7 +9,7 @@ generated: 2026-12-27
 
 # Code Anchors: Run Restart
 
-- `skills/nxs.go/SKILL.md` — the restart rules and what the ledger holds (#6)
-- `skills/nxs.go/references/prompts.md` — the prompt that finishes an interrupted filing (#6)
+- `skills/nxs.go/SKILL.md` — the restart rules and what the ledger holds (#11)
+- `skills/nxs.go/references/prompts.md` — the prompt that finishes an interrupted filing (#11)
 - `skills/nxs.go/evals/description-restart-after-filing/prompt.md` — eval: restart with the epic number recorded (#6)
 - `skills/nxs.go/evals/description-restart-mid-filing/prompt.md` — eval: restart with no epic number recorded (#6)
