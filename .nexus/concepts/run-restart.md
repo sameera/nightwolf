@@ -15,7 +15,7 @@ A lead can restart an interrupted description-started run by giving the same des
 
 The ledger is the run's local record of its settings, decisions and current stage. Before planning, the run compares the new description with the one in each ledger. An exact match continues that run. For a close match, the run asks whether it is the same work.
 
-A ledger that names a filed epic continues from that epic's current stage. A ledger that names a split lists those issues again and stops.
+A ledger that names a filed epic continues from that epic's current stage. If its planning draft still exists, the run finishes the filing first. A ledger that names a split lists those issues again and stops.
 
 An interruption can fall between approval and recording the epic number. The run then looks for the approved title in the planning drafts, and after that in the repository's issues.
 
@@ -28,6 +28,7 @@ A planning draft that still exists beside a filed epic means the filing is unfin
 3. The ledger keeps its place for the whole run, also after the epic is filed.
 4. Finishing an interrupted filing never creates a second epic issue.
 5. The search for a filed epic uses both the recent issue list and a title search before it concludes that none exists.
+6. Finishing an interrupted filing files only the approved stories and stub that are still missing. If the run cannot tell what was filed, it stops.
 
 ## Integration Points
 
