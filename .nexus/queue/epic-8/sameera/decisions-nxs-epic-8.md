@@ -12,3 +12,8 @@
 - **Choice:** The run writes "promotion not fully filed" to the ledger, and a later run starts no stage until every story exists.
 - **Why:** `/nxs.epic` removes the unplanned label before it files the stories, so preflight alone would report `stub=no`.
 - **Refuted alternative:** Rely on the label only and tell the lead not to restart early.
+
+## 2026-12-27 — The remedy for a partial filing keeps the story ledger
+- **Choice:** The lead repeats `nexus create-story` on the planning folder with `--keep-manifest`.
+- **Why:** The command deletes `.nxs-created.json` after a complete run, so one more repeat without the flag would file every story again.
+- **Refuted alternative:** Repeat the command with no flag, exactly as `/nxs.epic` runs it.

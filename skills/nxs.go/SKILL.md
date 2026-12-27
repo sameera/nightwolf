@@ -40,12 +40,20 @@ A stub is an epic that has been identified but not planned. It has no stories ye
 
 The epic keeps the stub's number. Promotion ends in one of these ways:
 
-- **One epic, with its stories.** Run `scripts/preflight.sh <number>` again. When it reports `stub=no` and lists every filed story, go straight on with that number: the decision record when the epic carries `needs-design`, otherwise implement. The lead types no new command. The stage's report names a next command; run that stage yourself. A deferral stub filed beside the epic does not change this: name it and continue.
+- **One epic, with its stories.** Run `scripts/preflight.sh <number>` again. When it reports `stub=no` and lists every filed story, go straight on with that number. The `needs-design` label decides the next stage: the decision record when the epic carries it, otherwise implement. The command named in the stage's report does not override the label. Start the next stage yourself; the lead types no new command. A deferral stub filed beside the epic does not change this: name it and continue.
 - **Split into several issues.** `/nxs.epic` files new stubs and closes the original as not planned. Stop. Name every new issue and the closed stub. Start none of them: one run delivers one epic.
 - **Not approved.** Stop. Say that nothing was filed and the issue is still a stub. To unblock: the lead settles the open question and calls `/nxs.go <number>` again.
 - **Not fully filed.** Stop. Say what was filed, what was not, and what unblocks it. Do not finish the filing yourself.
 
-`/nxs.epic` removes the unplanned label before it files the stories. So a half-filed epic reports `stub=no`. Write "promotion not fully filed", the missing items and the planning folder into the ledger. Tell the lead to complete the filing from that folder before calling `/nxs.go` again. A later run that reads this line starts no stage until every story exists.
+`/nxs.epic` removes the unplanned label before it files the stories. So a half-filed epic reports `stub=no`. Write "promotion not fully filed", the missing items and the planning folder into the ledger. A later run that reads this line starts no stage until every story exists.
+
+Tell the lead how to complete the filing before calling `/nxs.go` again. `/nxs.epic <number>` refuses the issue once the label is off, and `/nxs.epic --resume` finds only drafts with no link. The remedy depends on what the planning folder holds:
+
+- **The `STORY-*.md` files are there, and `.nxs-created.json` lists every story already filed.** The lead runs `nexus create-story <planning folder> --keep-manifest` from the root of the checkout. It skips the listed stories, files the rest and wires their dependencies. If it prints `INCOMPLETE`, the lead fixes the cause it names and runs it again. When no story is filed yet, the same command works without `.nxs-created.json`.
+- **A filed story is not in `.nxs-created.json`, or that file is gone.** The command would file that story again. The lead first adds `"<ref>": {"number": "<issue number>"}` for each such story to the JSON object in that file. `<ref>` is the `ref` in the story's `STORY-*.md` file. Then the lead runs the command.
+- **There are no `STORY-*.md` files.** The command files nothing and still exits zero. The lead completes Phase 6 of `/nxs.epic` from step 3, using the kept folder.
+
+`nexus create-story` files only the stories. Name anything else in Phase 6 that is still left: assets, the feature page entry, a deferral stub, and removing the folder.
 
 In the status message when promotion ends, and again in the final report, name the epic's issue number and every decision you made while planning, each with its source.
 
@@ -63,7 +71,7 @@ A mode, a stop point and the lead's own rules apply the same way with either for
 
 Planning ends in one of these ways:
 
-- **One epic filed, with its stories.** Write its number into the ledger, run `scripts/preflight.sh <epic>`, and go straight on to the next stage with that number: the decision record when the epic carries `needs-design`, otherwise implement. The lead types no new command. The stage's report names a next command; run that stage yourself. A deferral stub filed beside the epic does not change this: name it and continue.
+- **One epic filed, with its stories.** Write its number into the ledger, run `scripts/preflight.sh <epic>`, and go straight on to the next stage with that number. The `needs-design` label decides the next stage: the decision record when the epic carries it, otherwise implement. The command named in the stage's report does not override the label. Start the next stage yourself; the lead types no new command. A deferral stub filed beside the epic does not change this: name it and continue.
 - **Split into several issues.** Stop. Name every issue filed: the initiative, when there is one, and each stub. One run delivers one epic, so plan none of them.
 - **Too unclear to plan.** Stop. Name the next step: `/nxs.discover <description>`.
 - **Anything else** (not approved, or filing incomplete). Stop unless it can be finished here. Say what was filed, if anything, and what unblocks it.
