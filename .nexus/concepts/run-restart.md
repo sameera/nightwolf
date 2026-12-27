@@ -15,7 +15,7 @@ A lead can restart an interrupted description-started run by giving the same des
 
 The ledger is the run's local record of its settings, decisions and current stage. Every run reads an existing ledger before its first stage. A run started from a description also compares its description with the one in each ledger before planning. An exact match continues that run. For a close match, the run asks whether it is the same work.
 
-A ledger that names a filed epic continues from that epic's current stage. If its planning draft still exists, the run finishes the filing first. A ledger that names a split lists those issues again and stops.
+In a description-started run, a ledger that names a filed epic continues from that epic's current stage. If its planning draft still exists, the run finishes the filing first. A ledger that names a split lists those issues again and stops.
 
 An interruption can fall between approval and recording the epic number. The run then looks for the approved title in the planning drafts, and after that in the repository's issues.
 
