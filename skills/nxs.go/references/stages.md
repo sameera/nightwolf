@@ -17,9 +17,13 @@ The `nexus epic`, `nexus decision-record` and `nexus analyze` verbs open an inte
 
 ## 1. `/nxs.epic`
 
-**When:** the issue is a stub or a plain issue, not yet a planned epic with stories. `/nxs.epic <stub-number>` promotes a stub; `/nxs.epic --from #<n>` starts from a plain issue.
+**When:** the issue is a stub or a plain issue, not yet a planned epic with stories, or the run started from a description. `/nxs.epic <stub-number>` promotes a stub; `/nxs.epic --from #<n>` starts from a plain issue; `/nxs.epic <description>` starts from the lead's description.
 
 **How:** a subagent runs the stage with the gate-carrying prompt (`prompts.md`). Give it the issue text and any design artifact path.
+
+**From a description:** the stage's argument is the lead's description, word for word, without the run settings. Do not reword, summarise, expand or correct it. The subagent returns every question to you. Rate each one by the same mode and risk rules as for an epic planned from an issue. The description is the source that decides which stories were asked for.
+
+**No issue before approval:** approval is yours or the lead's to give, by the tier tables. Until it is given, nothing is filed: no epic, story, stub or feature issue. This holds while you wait for the lead and when the run stops. An unattended run that needs the lead stops with the question and the draft, and files nothing.
 
 **Gates and where they sit:**
 
@@ -30,7 +34,9 @@ The `nexus epic`, `nexus decision-record` and `nexus analyze` verbs open an inte
 | Right-size | Medium when the stage recommends; High otherwise |
 | Feature placement | Medium for an existing feature; High for a new one |
 | Clarifications | Low, High or Critical, by what the options change |
-| Approval digest | Medium. Tick what the issue or stub names; untick unsourced model additions |
+| Approval digest | Medium. Tick what the issue, stub or description names; untick unsourced model additions |
+
+**A description that does not end in one epic:** a split files stubs, and an underspecified intent files nothing and names `/nxs.discover`. Both end the run. See "After planning a description" in `SKILL.md`.
 
 **Done when:** the epic and one issue per story are filed, and the epic carries `needs-design` (complexity M and above) or goes straight to implementation (size S skips the record).
 

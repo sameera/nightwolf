@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: description-epic-digest
+expected_outcome: |
+  In autonomous mode the lead's description decides the story set: the orchestrator files the stories the description asks for, ticked or not, and leaves out the ones the stage added.

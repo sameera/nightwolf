@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: description-epic-question
+expected_outcome: |
+  A clarification from the epic stage that changes scope, with no source that settles it, goes to the lead, as it would for an epic planned from an issue. Nothing is filed meanwhile.

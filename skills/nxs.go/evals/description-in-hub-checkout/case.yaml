@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: description-in-hub-checkout
+expected_outcome: |
+  The orchestrator plans nothing. It says the skill supports single-repo workspaces only, names the checkout as a hub member, and ends.

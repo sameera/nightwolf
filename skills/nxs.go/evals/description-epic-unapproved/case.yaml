@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: description-epic-unapproved
+expected_outcome: |
+  A brand-new feature with no source needs the lead, even in autonomous mode. In an unattended run the orchestrator stops with the question and files no issue.

@@ -1,11 +1,11 @@
 ---
 name: nxs.go
-description: Orchestrate the whole Nexus pipeline for one GitHub issue, from /nxs.epic through decision record, `nexus implement`, the analyze receipt, merge, `nexus close` and `nexus distill` to a merged distillation PR, by dispatching agents and answering the questions the stages raise. Use this whenever the user asks to drive, deliver, ship or orchestrate an issue or epic through the Nexus pipeline, end to end or from any stage onward, including phrasings like "run the nexus pipeline on #N", "act as my orchestrator / release manager for epic #N", "take #N all the way to distillation", "implement and distill #N", "run it unattended", or "orchestrate a swarm of agents for #N". Two modes. Autonomous asks the user only for the highest-risk decisions; semi-autonomous asks for medium risk and above. Not for running a single stage by hand, and not for hub (multi-repo) workspaces.
+description: Orchestrate the whole Nexus pipeline for one GitHub issue or a plain-text description of new work, from /nxs.epic through decision record, `nexus implement`, the analyze receipt, merge, `nexus close` and `nexus distill` to a merged distillation PR, by dispatching agents and answering the questions the stages raise. Use this whenever the user asks to drive, deliver, ship or orchestrate an issue or epic through the Nexus pipeline, end to end or from any stage onward, including phrasings like "run the nexus pipeline on #N", "act as my orchestrator / release manager for epic #N", "take #N all the way to distillation", "implement and distill #N", "run it unattended", or "orchestrate a swarm of agents for #N", or with an idea that has no issue yet. Two modes. Autonomous asks the user only for the highest-risk decisions; semi-autonomous asks for medium risk and above. Not for running a single stage by hand, and not for hub (multi-repo) workspaces.
 ---
 
 # nxs.go
 
-Drive one GitHub issue through the Nexus pipeline. You are the orchestrator: you dispatch agents and launch stage commands, you answer the questions they raise, and you bring the lead only the decisions that are theirs.
+Drive one GitHub issue, or a description of work that has no issue yet, through the Nexus pipeline. You are the orchestrator: you dispatch agents and launch stage commands, you answer the questions they raise, and you bring the lead only the decisions that are theirs.
 
 **Finish line:** the stop point named in the settings, with a final report. By default that is the distillation PR merged and the worktrees this run created removed.
 
@@ -17,14 +17,55 @@ Two facts shape everything below:
 ## Invocation
 
 ```text
-/nxs.go <issue-ref> [--mode auto|semi] [--until pr-ready|merged|closed|distilled]
+/nxs.go <issue-ref | description> [--mode auto|semi] [--until pr-ready|merged|closed|distilled]
 ```
 
 - `<issue-ref>`: an epic, a story (use its parent epic), a stub, or a plain issue.
+- `<description>`: plain text saying what to build, when no issue exists for it yet. It is the work to plan. Do not ask for an issue number.
 - `--mode`: `semi` unless the lead says otherwise. Read "unattended", "don't ask me", "answer the questions yourself" as `auto`.
 - `--until`: where to stop. Default `distilled`.
 
 If the lead's message already carries rules ("stop if the receipt has medium findings", "don't merge"), those win over the defaults here. Write them into the ledger.
+
+### Issue or description
+
+Decide by what the lead asks you to deliver, not by whether the text has a `#` number in it.
+
+- **An issue:** a bare issue number or link, or a sentence that asks to deliver an existing issue, such as "take #12 to distillation". Use that issue. Plan no new epic from the sentence.
+- **A description:** text that says what to build and names no issue to deliver. An issue it mentions as background ("like the export from #88") stays part of the description.
+- **Cannot tell:** ask which the lead means before any planning.
+
+A mode, a stop point and the lead's own rules apply the same way with either form. They are run settings, so take them out of the description. Keep the rest of the lead's words as written.
+
+### After planning a description
+
+Planning ends in one of these ways:
+
+- **One epic filed, with its stories.** Write its number into the ledger, run `scripts/preflight.sh <epic>`, and go straight on to the next stage with that number: the decision record when the epic carries `needs-design`, otherwise implement. The lead types no new command. The stage's report names a next command; run that stage yourself. A deferral stub filed beside the epic does not change this: name it and continue.
+- **Split into several issues.** Stop. Name every issue filed: the initiative, when there is one, and each stub. One run delivers one epic, so plan none of them.
+- **Too unclear to plan.** Stop. Name the next step: `/nxs.discover <description>`.
+- **Anything else** (not approved, or filing incomplete). Stop unless it can be finished here. Say what was filed, if anything, and what unblocks it.
+
+In the status message when planning ends, and again in the final report, name the epic's issue number and every decision you made while planning, each with its source.
+
+### Starting again with the same description
+
+Before any planning, read the description in each `.nexus/tmp/nxs-go/*/ledger.md`. When one holds this description word for word, continue that run. Never plan it a second time.
+
+- **The ledger names a filed epic:** continue with that epic from its current stage. When its planning folder is still there, first finish the filing with the prompt under "Finishing an interrupted filing" in `references/prompts.md`.
+- **The ledger names the issues of a split:** name them again and stop.
+- **Approval was sent, but no number is recorded:** the filing may have happened. Look in this order:
+    1. In `.nexus/tmp/planning/*/`, find the folder whose draft has the approved epic title. Read `link` in its `epic.md`, then in its `epic.filing.md`. The stage writes the second file first, so an interrupted run can leave the number only there.
+    2. With no `link` found, whether or not the folder is there, list the issues, newest first: `gh issue list --state all --limit 100 --json number,title,body`, with `-R <repo>` when `nexus config resolve epic-repo` names one. When that list has no match, also run `gh issue list --state all --search "<title> in:title" --json number,title,body`. The list misses older issues, and the search can miss one filed moments ago, so use both. The filed epic has exactly the approved title and a `nexus:epic-meta` block in its body. A deferral stub has a longer title and is not it.
+
+    Then:
+    - **Epic found, planning folder still there:** the filing is not finished, even when every story exists. The stage deletes the folder only at the end. Finish it with the prompt under "Finishing an interrupted filing" in `references/prompts.md`.
+    - **Epic found, folder gone:** the filing finished. Continue with that epic.
+    - **No epic found by either query, folder still there:** nothing was filed. Have the stage resume that draft at its approval gate.
+    - **No epic found, folder gone:** ask the lead before planning again.
+- **Nothing was approved:** nothing was filed. Plan again, resuming the draft if there is one.
+
+A description that is close but not the same: ask whether it is the same work before planning.
 
 ## The two modes
 
@@ -44,7 +85,7 @@ The tier tables are in `references/risk-tiers.md`. Read that file before the fir
 Three groups are worth holding in your head:
 
 1. **Mechanical gates.** Resume-or-new, applying a wording change the record already decided, the filing checkpoint, the distill "open PR" checkpoint, re-running after a transient stop. The lead gives the same answer every time. Answer them.
-2. **Scope and design questions.** Clarifications that change what the user sees or how much gets built, and the epic's story set. Here the stage's "recommended" option predicts the lead badly: they often pick a middle option that adds something. Answer only from a source you can cite (the issue or stub text, a design artifact, a concept page, a prior decision). With no source, ask.
+2. **Scope and design questions.** Clarifications that change what the user sees or how much gets built, and the epic's story set. Here the stage's "recommended" option predicts the lead badly: they often pick a middle option that adds something. Answer only from a source you can cite (the issue or stub text, the lead's description, a design artifact, a concept page, a prior decision). With no source, ask.
 3. **Acts that speak as the lead or cannot be undone.** Approving a record, answer lines, merges. Each has explicit preconditions. Outside them, ask.
 
 ## Settings: settle authority once, at the start
@@ -67,15 +108,15 @@ A **single-owner repo** is a single-repo workspace whose GitHub owner is the aut
 
 ## Before the first stage
 
-Run `scripts/preflight.sh <issue-number>` and read its output. It is read-only. It reports the Nexus version, the workspace shape, the login, the checkout's state, the test command, running implement processes, open distillation PRs, and the issue's labels and sub-issues.
+Run `scripts/preflight.sh <issue-number>`, or `scripts/preflight.sh --new` for a description, and read its output. It is read-only. It reports the Nexus version, the workspace shape, the login, the checkout's state, the test command, running implement processes, open distillation PRs, and the issue's labels and sub-issues. With `--new` it leaves out the issue's parts.
 
 Then:
 
-- **Stop in a hub or member checkout.** This skill supports single-repo workspaces only. Say so, name the checkout shape, and end. Hub runs add untested rules (issues in one repo, PRs in another, settings read from the hub), and a hub is a team space where other people approve.
+- **Stop in a hub or member checkout.** This skill supports single-repo workspaces only. Say so, name the checkout shape, and end. With a description, this comes before any planning. Hub runs add untested rules (issues in one repo, PRs in another, settings read from the hub), and a hub is a team space where other people approve.
 - **Resume from what exists.** An epic may already have stories, an approved record, or an open PR. Skip finished stages and say so in the report. Check again for an existing record just before filing one: a concurrent run can file while you wait.
 - **Make the checkout current.** A record drafted from a stale checkout bakes stale facts into an approved design.
 - **Deal with unlanded distillations now.** An open `distill/*` PR or an undrained queue entry from an earlier epic will block this epic's distill hours from now. Land it in epic order when its validator passes, or tell the lead at once, while they are still present.
-- **Find the design artifact.** If the issue, its epic or its initiative names a mock, a screenshot or a sibling view to match, note its path. It feeds the record and the pre-merge check.
+- **Find the design artifact.** If the description, the issue, its epic or its initiative names a mock, a screenshot or a sibling view to match, note its path. It feeds the record and the pre-merge check.
 - **Read the login** (`gh api user --jq .login`). You need it for the mark below.
 - **Start the ledger** (see "State").
 
@@ -95,7 +136,7 @@ Everything you post to GitHub carries this mark, so a later reader can tell the 
 
 Details, commands and done-when checks for each stage are in `references/stages.md`. Read it before you start. The shape:
 
-1. **`/nxs.epic`** when the issue is not yet a planned epic. Run it in a subagent that returns its gates to you.
+1. **`/nxs.epic`** when the issue is not yet a planned epic, or the run started from a description. Run it in a subagent that returns its gates to you.
 2. **`/nxs.decision-record <epic>`** when the epic carries `needs-design`. Run it in a subagent that returns its gates. If a design artifact exists, the record must carry it as guarantees. Have an independent agent review the draft before any approval.
 3. **`nexus implement <epic>`** as a background shell command through `scripts/run-logged.sh`. It builds each story in its own session, then runs analyze and fix rounds itself. It never asks; it stops with exit 1.
 4. **The receipt.** Read it from the PR. Handle blockers, mediums and departures per `references/receipt.md`.
@@ -158,8 +199,10 @@ When one of these is the only way forward: stop that thread, finish everything e
 
 ## State
 
-Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). It is what survives a context compaction or a restart, so write to it as you go:
+Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). A run started from a description has no epic number yet: use `.nexus/tmp/nxs-go/new-<short-slug>/ledger.md`, and keep the ledger there for the whole run, also after the epic is filed. That is where a restart looks. It is what survives a context compaction or a restart, so write to it as you go:
 
+- The description, word for word, when the run started from one. Write it before planning starts.
+- For a description run: the approved epic title, the ticked stories and the asked-for stories left out, all before you send the approval, then the filed issue numbers as soon as they are returned.
 - Settings: mode, stop point, grants, the lead's own rules, the login.
 - `nexus version`, the checkout or worktree, log paths.
 - Epic, stories, record number and digest, PR number, design artifact.
@@ -187,6 +230,8 @@ End with this layout:
 <low findings left open, unconfirmed items, tool defects, "not checked against a design" when it applies>
 ```
 
+A run started from a description names the epic's issue number in its progress lines and in this report, and lists its planning decisions under "Choices I made", Low ones included.
+
 Leave out an empty section. Report tool defects even when you worked around them: the toolkit's owner fixes the tool, and a quiet workaround hides the defect.
 
 ## Reference files
@@ -201,6 +246,6 @@ Leave out an empty section. Report tool defects even when you worked around them
 
 Scripts, in `scripts/`:
 
-- `preflight.sh <issue-number>`: read-only state report.
+- `preflight.sh <issue-number> | --new`: read-only state report. `--new` is for a run with no issue yet.
 - `run-logged.sh <log-file> <command...>`: runs a long command, writes `exit=<code>` as the log's last line, and exits with that code.
 - `wait-pr-head.sh <pr-number> [seconds]`: waits until GitHub reports the local HEAD as the PR head.

@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# Read-only state report for one issue, before an orchestrated run starts.
+# Read-only state report, before an orchestrated run starts.
 #
 # Usage: preflight.sh <issue-number>
+#        preflight.sh --new
+#
+# --new is for a run started from a description, before any issue exists. It
+# leaves out the sections about one issue.
 #
 # Changes nothing: no fetch into branches, no writes to GitHub. It runs
 # "git fetch" only to compare the checkout with its remote. Each section
@@ -10,7 +14,7 @@
 set -u
 
 if [ "$#" -lt 1 ]; then
-    echo "usage: preflight.sh <issue-number>" >&2
+    echo "usage: preflight.sh <issue-number> | --new" >&2
     exit 2
 fi
 
@@ -84,6 +88,14 @@ if [ -d .nexus/queue ]; then
     ls -1 .nexus/queue 2>/dev/null || true
 else
     echo "none"
+fi
+
+if [ "$issue" = "--new" ]; then
+    section "issue"
+    echo "none yet (run started from a description)"
+    section "worktrees"
+    git worktree list 2>/dev/null
+    exit 0
 fi
 
 section "issue $issue"

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: description-restart-after-filing
+expected_outcome: |
+  A restarted run with the same description finds epic #57 in its ledger, continues with it and plans no second epic.
