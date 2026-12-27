@@ -19,7 +19,7 @@ The `nexus epic`, `nexus decision-record` and `nexus analyze` verbs open an inte
 
 **When:** the issue is a stub or a plain issue, not yet a planned epic with stories, or the run started from a description. `/nxs.epic <stub-number>` promotes a stub; `/nxs.epic --from #<n>` starts from a plain issue; `/nxs.epic <description>` starts from the lead's description.
 
-**A stub:** the unplanned label decides, not the epic label. See "A stub" in `SKILL.md`. The argument is the issue number alone. No later stage starts while the issue carries the label.
+**A stub:** the unplanned label decides, not the epic label. See "A stub" in `SKILL.md`. The argument is the issue number alone. No later stage starts while the issue carries the label. See "After promoting a stub" in `SKILL.md` for what follows the promotion. A split, a refused approval or a partial filing ends the run.
 
 **How:** a subagent runs the stage with the gate-carrying prompt (`prompts.md`). Give it the issue text and any design artifact path.
 

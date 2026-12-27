@@ -36,6 +36,19 @@ A stub is an epic that has been identified but not planned. It has no stories ye
 - **`stub=unknown`:** read the label and the issue's labels yourself before any stage. When you cannot, stop and say why.
 - **`stub=no`:** the run starts as for any other issue.
 
+### After promoting a stub
+
+The epic keeps the stub's number. Promotion ends in one of these ways:
+
+- **One epic, with its stories.** Run `scripts/preflight.sh <number>` again. When it reports `stub=no` and lists every filed story, go straight on with that number: the decision record when the epic carries `needs-design`, otherwise implement. The lead types no new command. The stage's report names a next command; run that stage yourself. A deferral stub filed beside the epic does not change this: name it and continue.
+- **Split into several issues.** `/nxs.epic` files new stubs and closes the original as not planned. Stop. Name every new issue and the closed stub. Start none of them: one run delivers one epic.
+- **Not approved.** Stop. Say that nothing was filed and the issue is still a stub. To unblock: the lead settles the open question and calls `/nxs.go <number>` again.
+- **Not fully filed.** Stop. Say what was filed, what was not, and what unblocks it. Do not finish the filing yourself.
+
+`/nxs.epic` removes the unplanned label before it files the stories. So a half-filed epic reports `stub=no`. Write "promotion not fully filed", the missing items and the planning folder into the ledger. Tell the lead to complete the filing from that folder before calling `/nxs.go` again. A later run that reads this line starts no stage until every story exists.
+
+In the status message when promotion ends, and again in the final report, name the epic's issue number and every decision you made while planning, each with its source.
+
 ### Issue or description
 
 Decide by what the lead asks you to deliver, not by whether the text has a `#` number in it.
@@ -208,7 +221,7 @@ When one of these is the only way forward: stop that thread, finish everything e
 
 ## State
 
-Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). A run started from a description has no epic number yet: use `.nexus/tmp/nxs-go/new-<short-slug>/ledger.md`, and keep the ledger there for the whole run, also after the epic is filed. That is where a restart looks. It is what survives a context compaction or a restart, so write to it as you go:
+Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). Read an existing one before the first stage. A run started from a description has no epic number yet: use `.nexus/tmp/nxs-go/new-<short-slug>/ledger.md`, and keep the ledger there for the whole run, also after the epic is filed. That is where a restart looks. It is what survives a context compaction or a restart, so write to it as you go:
 
 - The description, word for word, when the run started from one. Write it before planning starts.
 - For a description run: the approved epic title, the ticked stories and the asked-for stories left out, all before you send the approval, then the filed issue numbers as soon as they are returned.
@@ -216,6 +229,7 @@ Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). A run star
 - `nexus version`, the checkout or worktree, log paths.
 - Epic, stories, record number and digest, PR number, design artifact.
 - Current stage and the exact next command.
+- For a stub: how the promotion ended. When it was not fully filed, the missing items and the planning folder.
 - Every decision: gate, answer, tier, source.
 - Open guards and open questions.
 

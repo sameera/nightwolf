@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: stub-partial-filing-stops
+expected_outcome: |
+  The promotion filed the epic body but not every story. The orchestrator stops, says what was filed and what unblocks it, and starts no later stage although the label is already off.

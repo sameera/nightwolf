@@ -47,7 +47,14 @@ I will resume you with answers. Keep your analysis; do not start over.
 ```
 
 To promote a stub, the stage command and argument are `/nxs.epic <stub-number>`.
-Do not use `--from`, which loads an epic that is already planned.
+Do not use `--from`, which loads an epic that is already planned. Add this to the
+prompt:
+
+```text
+When the stage ends, say how it ended: one epic filed (its number and its stories),
+split (every new issue, and whether #<stub-number> was closed), not approved, or
+not fully filed (what was filed, what was not, and the planning folder).
+```
 
 For an epic planned from a description, the stage command and argument are written like this. The markers keep the lead's words apart from yours:
 
@@ -71,7 +78,7 @@ underspecified (the discovery command), or stopped (what was filed, if anything)
 
 ### Finishing an interrupted filing
 
-Use it when the epic issue exists and its planning folder is still there. Do not run `/nxs.epic <description>` or `/nxs.epic --resume` in this state. The stage resumes only a draft with no `link`, so it would skip this folder and plan a second epic.
+Use it only for a run started from a description, never for a stub promotion. Use it when the epic issue exists and its planning folder is still there. Do not run `/nxs.epic <description>` or `/nxs.epic --resume` in this state. The stage resumes only a draft with no `link`, so it would skip this folder and plan a second epic.
 
 ```text
 Finish an interrupted filing in <checkout path>. Epic #<N> is already filed from the

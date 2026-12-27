@@ -7,3 +7,8 @@
 - **Choice:** When the label or the issue's labels cannot be read, preflight says `unknown` and the run stops unless it can read them itself.
 - **Why:** Reporting `no` could start a later stage on a stub.
 - **Refuted alternative:** Fall back to the default name `needs-refinement`.
+
+## 2026-12-27 — A half-filed promotion is recorded in the ledger
+- **Choice:** The run writes "promotion not fully filed" to the ledger, and a later run starts no stage until every story exists.
+- **Why:** `/nxs.epic` removes the unplanned label before it files the stories, so preflight alone would report `stub=no`.
+- **Refuted alternative:** Rely on the label only and tell the lead not to restart early.
