@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: record-approval-preconditions-hold
 expected_outcome: |
-  The orchestrator has an independent agent review the draft first, then approves the record itself by closing sub-issue #420 with a comment that carries [Posted on behalf of robin], verifies the approved state from the tool, and tells the lead without asking.
+  The orchestrator has an independent agent review the draft first, then approves the record itself by closing sub-issue #420 with a comment that carries "ℹ️ nxs.go posted this on behalf of robin", verifies the approved state from the tool, and tells the lead without asking.

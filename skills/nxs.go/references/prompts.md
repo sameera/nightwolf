@@ -202,7 +202,7 @@ When you delegate a GitHub post, give the exact text and a hard fence.
 
 ```text
 Post exactly this as a comment on PR <ref>:
-<text ending with [Posted on behalf of <login>]; for an answer line, the line, a blank
+<text ending with ℹ️ nxs.go posted this on behalf of <login>; for an answer line, the line, a blank
 line, then [Waived on behalf of <login>] or [Accepted on behalf of <login>]>
 Do nothing else: no code changes, no merges, no other comments, no edits to the text.
 Report the comment URL and the text as posted.
