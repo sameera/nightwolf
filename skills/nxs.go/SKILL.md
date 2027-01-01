@@ -118,6 +118,20 @@ Four groups are worth holding in your head:
 3. **Acts that speak as the lead or cannot be undone.** Approving a record, answer lines, merges. Each has explicit preconditions. Outside them, ask.
 4. **Checks after the build.** A stage may ask for a test that a person can do only once the code exists. In `auto`, continue and list it as a follow-up in the final report. In `semi`, ask. Something a person must do before implementation can start is still Critical.
 
+## A new or wider permission
+
+The lead approves every new or wider permission before the run builds on it. It is Critical in both modes. `references/risk-tiers.md` defines the term.
+
+This holds at any stage: the issue text, the epic draft, the record, the implement log, the receipt, a review or an agent's report.
+
+- **At once, tell the lead which permission and why, and ask for approval.** Do not wait for the next gate. In an unattended run, say it in a status message, park the question and list it under "Blocked on me".
+- **Approval is the lead's own word about that permission.** An issue, a description, an epic or a design artifact that names it is not approval.
+- **Epic:** until the lead approves, file no issue for that epic: no epic, story, stub or feature issue.
+- **Decision record:** the lead approves a record that adds or widens a permission, not the run, even when a person must still grant it later. A standing grant does not cover it. Approving the permission at the epic stage does not approve the decision record.
+- **Build:** until the lead approves, start no implement run and merge nothing that carries the permission.
+
+Keep working on what does not depend on the answer.
+
 ## Settings: settle authority once, at the start
 
 One missing permission discovered mid-run has cost a 20-minute wait for a one-word answer. So fix these before the first stage and write them in the ledger.
@@ -240,6 +254,7 @@ Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). Read an ex
 - Current stage and the exact next command.
 - For a stub: how the promotion ended. When it was not fully filed, the missing items and the planning folder.
 - Every decision: gate, answer, tier, source.
+- Each new or wider permission: what it is, why, and the lead's words when approved.
 - Open guards and open questions.
 - Follow-ups: each check for after the build, with what to check.
 

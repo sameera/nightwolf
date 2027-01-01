@@ -25,7 +25,7 @@ The `nexus epic`, `nexus decision-record` and `nexus analyze` verbs open an inte
 
 **From a description:** the stage's argument is the lead's description, word for word, without the run settings. Do not reword, summarise, expand or correct it. The subagent returns every question to you. Rate each one by the same mode and risk rules as for an epic planned from an issue. The description is the source that decides which stories were asked for.
 
-**No issue before approval:** approval is yours or the lead's to give, by the tier tables. Until it is given, nothing is filed: no epic, story, stub or feature issue. This holds while you wait for the lead and when the run stops. An unattended run that needs the lead stops with the question and the draft, and files nothing.
+**No issue before approval:** approval is yours or the lead's to give, by the tier tables. Until it is given, nothing is filed: no epic, story, stub or feature issue. An epic that names a new or wider permission needs the lead's approval of that permission first. This holds while you wait for the lead and when the run stops. An unattended run that needs the lead stops with the question and the draft, and files nothing.
 
 **Gates and where they sit:**
 
@@ -35,8 +35,9 @@ The `nexus epic`, `nexus decision-record` and `nexus analyze` verbs open an inte
 | Sharpness: the goals cannot be stated | Stop the pipeline; the stage refers to `/nxs.discover`. Tell the lead |
 | Right-size | Medium when the stage recommends; High otherwise |
 | Feature placement | Medium for an existing feature; High for a new one |
-| Clarifications | Low, High or Critical, by what the options change. A small, reversible one with no cited source and a default in the stated scope or a design artifact is Medium. A check possible only after the build is Medium |
+| Clarifications | Low, High or Critical, by what the options change. One that adds or widens a permission is Critical. A small, reversible one with no cited source and a default in the stated scope or a design artifact is Medium. A check possible only after the build is Medium |
 | Approval digest | Medium. Tick what the issue, stub or description names; untick unsourced model additions |
+| A new or wider permission | Critical. Ask as soon as you know of it. File no issue for the epic until the lead approves it |
 
 **A description that does not end in one epic:** a split files stubs, and an underspecified intent files nothing and names `/nxs.discover`. Both end the run. See "After planning a description" in `SKILL.md`.
 
@@ -54,10 +55,11 @@ The `nexus epic`, `nexus decision-record` and `nexus analyze` verbs open an inte
 
 | Gate | Tier |
 |---|---|
-| Clarifications | Low when every option stays in the epic's text; High when scope or user-visible behaviour changes; Critical for spend, credentials, or a principle with no source. A small, reversible one with no cited source and a default in the stated scope or a design artifact is Medium. A check possible only after the build is Medium |
+| Clarifications | Low when every option stays in the epic's text; High when scope or user-visible behaviour changes; Critical for spend, credentials, a new or wider permission, or a principle with no source. A small, reversible one with no cited source and a default in the stated scope or a design artifact is Medium. A check possible only after the build is Medium |
 | Pending wording changes (blockers) | Medium when they write down a settled decision; High when they reverse something written; ask when one adds scope no story states |
 | Filing checkpoint | Low once no blocker is open |
 | Approval | High, with preconditions |
+| A new or wider permission | Critical. Ask as soon as you know of it. The lead approves the record, not you |
 
 **Wording changes:** apply through the stage's apply tool using the architect's exact strings, then re-run the record so the digest covers the amended text, then confirm the amendment check returns nothing. Clear blockers before approval even though the stage allows approving with them open. Never rewrite a pending change as a guarantee to make the check pass: it leaves the stories and the record saying different things.
 

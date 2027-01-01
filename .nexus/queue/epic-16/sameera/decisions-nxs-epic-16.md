@@ -17,3 +17,13 @@
 - **Choice:** list the check under a "Follow-ups" heading in the final report and in the ledger, and file no issue.
 - **Why:** the story asks for a report entry, and the ledger keeps it across a restart.
 - **Refuted alternative:** file a follow-up issue for each check.
+
+## 2027-01-01 — A permission is Critical in both modes
+- **Choice:** one Critical row and one SKILL.md section cover a new or wider permission; a `semi` standing grant for record approval does not cover it.
+- **Why:** the story says no run widens access without the lead's decision.
+- **Refuted alternative:** make it an extra precondition of the High approval row only, which misses other stages.
+
+## 2027-01-01 — Naming a permission is not approving it
+- **Choice:** only the lead's own word about the permission approves it; an issue, description or epic that names it does not.
+- **Why:** on epic 444 the run filed an epic that named the permission without asking.
+- **Refuted alternative:** treat the lead's description as approval when it asks for the access.

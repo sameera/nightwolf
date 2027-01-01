@@ -15,6 +15,7 @@ Include the ones that apply. Each exists because an agent once did the opposite.
 - Do not write any line that starts with an item ID followed by `accepted:`, `waived:` or `approved:`. Those are machine-read answer lines.
 - Make no paid model calls. Ask for no credentials.
 - Stop only processes you started.
+- Return any new or wider permission at once: which permission and why.
 - Report what you did, what you did not check, and test results exactly as they came out.
 
 ## Interactive stage (epic or decision record)
