@@ -1,6 +1,6 @@
 ---
 concept: gate-decision-tiers
-source_sha: 39d73c7816fef493b90dda9e926c01941724a9be
+source_sha: 03906d82445d6475e8f1d9418240f061c549fa4c
 generated: 2027-01-01
 ---
 
@@ -9,9 +9,16 @@ generated: 2027-01-01
 
 # Code Anchors: Gate Decision Tiers
 
-- `skills/nxs.go/references/risk-tiers.md` — the tier tables, the cited-source definition and the new-feature row (#6)
-- `skills/nxs.go/SKILL.md` — the two modes and how to rate an unlisted decision (#13)
-- `skills/nxs.go/references/stages.md` — the tier of each epic-stage gate (#13)
+- `skills/nxs.go/references/risk-tiers.md` — the tier tables and the definitions of a cited source, a small reversible choice, its default and a check for after the build (#21)
+- `skills/nxs.go/SKILL.md` — the two modes, how to rate an unlisted decision, what a question to the lead may require, and the follow-ups in the report (#21)
+- `skills/nxs.go/references/stages.md` — the tier of each gate in the epic and decision record stages (#21)
+- `skills/nxs.go/references/prompts.md` — what a stage agent returns with each question, and how an uncited answer is treated (#21)
 - `skills/nxs.go/evals/description-epic-digest/prompt.md` — eval: the description decides the story set (#6)
 - `skills/nxs.go/evals/description-epic-question/prompt.md` — eval: a scope question with no source goes to the lead (#6)
 - `skills/nxs.go/evals/description-epic-unapproved/prompt.md` — eval: a brand-new feature with no source is not approved (#6)
+- `skills/nxs.go/evals/clarification-small-reversible-default/prompt.md` — eval: a small reversible choice takes its default (#21)
+- `skills/nxs.go/evals/check-after-build/prompt.md` — eval: a check for after the build becomes a follow-up (#21)
+- `skills/nxs.go/evals/mixed-items-ask-only-permission/prompt.md` — eval: of three items returned together, only the permission goes to the lead (#21)
+- `tests/nxs-go-small-choice.test.ts` — checks the rule text for a small reversible choice (#21)
+- `tests/nxs-go-after-build.test.ts` — checks the rule text for a check after the build (#21)
+- `tests/nxs-go-ask-only-needed.test.ts` — checks the rule text for what a question may require (#21)
