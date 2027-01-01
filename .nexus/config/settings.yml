@@ -5,3 +5,4 @@ github:
   feature-type: Feature
   project: none
   epic-repo: sameera/nightwolf
+  test-command: bash scripts/test.sh
