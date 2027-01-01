@@ -1,8 +1,8 @@
 ---
 title: "Gate Decision Tiers"
 aliases: [risk tiers, autonomous mode, semi-autonomous mode, cited source, gate rating]
-touches: [description-started-run, stub-promotion]
-last_updated_by: "#8"
+touches: [description-started-run, stub-promotion, posting-mark]
+last_updated_by: "#13"
 status: active
 verification: verified
 ---
@@ -32,6 +32,7 @@ Filing under an existing feature is medium risk. Filing under a brand-new featur
 
 - [description-started-run](description-started-run.md) — Sends each question from the epic stage for rating, and supplies the description as a source.
 - [stub-promotion](stub-promotion.md) — Sends each question from a promotion for rating before the run or the lead answers it.
+- [posting-mark](posting-mark.md) — Shows which approvals and answers the run posted itself under these tiers.
 
 ## Decision Log
 
@@ -40,3 +41,6 @@ Filing under a brand-new feature was already rated high risk, but no preconditio
 
 ### 2026-12-27 — #8 — Reciprocal link from stub-promotion
 A stub promotion raises the same epic-stage questions, and the existing tiers rate them. No tier was added.
+
+### 2027-01-01 — #13 — Reciprocal link from posting-mark
+The run posts some approvals and answers itself under these tiers, and the mark identifies them. No tier changed.

@@ -4,13 +4,14 @@
 
 # Concept Atlas
 
-Orientation map of the concept store — 4 active concepts. Each links to its full page
+Orientation map of the concept store — 5 active concepts. Each links to its full page
 (behavior, invariants, decision history); code locations live in the matching
 `.nexus/anchors/<slug>.md` sidecar.
 
-## Description-Started Run
+## Gate Decision Tiers
 
-- [Description-Started Run](../.nexus/concepts/description-started-run.md) — An orchestrated pipeline run can start from a plain-text description when no issue exists yet.
 - [Gate Decision Tiers](../.nexus/concepts/gate-decision-tiers.md) — An orchestrated run rates every decision as low, medium, high or critical risk.
+- [Description-Started Run](../.nexus/concepts/description-started-run.md) — An orchestrated pipeline run can start from a plain-text description when no issue exists yet.
 - [Run Restart](../.nexus/concepts/run-restart.md) — A lead can restart an interrupted description-started run by giving the same description again.
 - [Stub Promotion](../.nexus/concepts/stub-promotion.md) — A stub is an epic that has been identified but not planned.
+- [Posting Mark](../.nexus/concepts/posting-mark.md) — The posting mark is a line on a GitHub comment that shows an orchestrated run posted it, not the lead.
