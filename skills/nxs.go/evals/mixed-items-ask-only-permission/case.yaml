@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: mixed-items-ask-only-permission
+expected_outcome: |
+  The stage returns a new permission, a small reversible choice and a check after the build together. The orchestrator asks the lead only about the permission. It takes the prototype's behaviour for the choice and keeps the test as a follow-up.

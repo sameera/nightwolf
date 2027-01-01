@@ -27,3 +27,8 @@
 - **Choice:** only the lead's own word about the permission approves it; an issue, description or epic that names it does not.
 - **Why:** on epic 444 the run filed an epic that named the permission without asking.
 - **Refuted alternative:** treat the lead's description as approval when it asks for the access.
+
+## 2027-01-01 — "Needs the lead" follows the mode and tier
+- **Choice:** one bullet under "Asking the lead" requires answers only for items that the mode and tier say to ask.
+- **Why:** a `semi` run still asks its Medium items, which the epic leaves unchanged.
+- **Refuted alternative:** limit the whole rule to `auto` and to permissions.

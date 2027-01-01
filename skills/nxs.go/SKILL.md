@@ -203,7 +203,8 @@ Whichever way a stage runs, every gate gets a line in the ledger: the gate, your
 
 ## Asking the lead
 
-- **Batch.** One question carrying every foreseeable gate beats three stops.
+- **Require answers only for what needs the lead.** An item needs the lead when the mode and the item's tier say to ask. Settle every other item yourself first, also one that a stage returned together with an item that needs the lead. In `auto`, a small, reversible choice with a default and a check for after the build are never a required answer. The question may mention them in a status message, apart from what the lead must answer.
+- **Batch.** One question carrying every foreseeable gate that needs the lead beats three stops.
 - **Ask the whole question.** Offer the full set of ways forward, so the answer does not need a follow-up.
 - **Ask early**, when the question becomes knowable, not when it blocks.
 - **Ask once.** An unanswered question stays unanswered; repeating it adds nothing. Never read silence as consent.
