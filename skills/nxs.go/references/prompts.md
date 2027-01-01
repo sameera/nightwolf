@@ -15,6 +15,7 @@ Include the ones that apply. Each exists because an agent once did the opposite.
 - Do not write any line that starts with an item ID followed by `accepted:`, `waived:` or `approved:`. Those are machine-read answer lines.
 - Make no paid model calls. Ask for no credentials.
 - Stop only processes you started.
+- Return any new or wider permission at once: which permission and why.
 - Report what you did, what you did not check, and test results exactly as they came out.
 
 ## Interactive stage (epic or decision record)
@@ -30,7 +31,8 @@ GitHub, and return to me. Return every open question together. For each one give
 - the question and its options, in plain words,
 - your recommended answer with a one-line reason,
 - whether any option changes scope or what the user sees,
-- whether the choice is hard to reverse (stored data, GitHub writes, permissions).
+- whether the choice is hard to reverse (stored data, GitHub writes, permissions),
+- whether it is a check a person can do only after the build.
 
 Do not answer clarifications yourself. File nothing, close nothing and change no
 label until I send you an explicit approval. Do not approve the record; I do that.
@@ -138,7 +140,7 @@ Say "needs the lead" whenever the context gives no basis. Do not guess.
 Read-only. Report in under 300 words.
 ```
 
-Take "needs the lead" at face value. An answer with no citation is not a cited source.
+Take "needs the lead" at face value. An answer with no citation is not a cited source. A small, reversible choice with a default still follows its row in `risk-tiers.md`.
 
 ## Independent reviewer loop
 

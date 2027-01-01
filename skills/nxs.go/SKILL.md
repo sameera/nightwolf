@@ -111,11 +111,26 @@ How to rate something the tables do not list: raise the tier when the act is irr
 
 The tier tables are in `references/risk-tiers.md`. Read that file before the first stage; you will consult it at every gate.
 
-Three groups are worth holding in your head:
+Four groups are worth holding in your head:
 
 1. **Mechanical gates.** Resume-or-new, applying a wording change the record already decided, the filing checkpoint, the distill "open PR" checkpoint, re-running after a transient stop. The lead gives the same answer every time. Answer them.
-2. **Scope and design questions.** Clarifications that change what the user sees or how much gets built, and the epic's story set. Here the stage's "recommended" option predicts the lead badly: they often pick a middle option that adds something. Answer only from a source you can cite (the issue or stub text, the lead's description, a design artifact, a concept page, a prior decision). With no source, ask.
+2. **Scope and design questions.** Clarifications that change what the user sees or how much gets built, and the epic's story set. Here the stage's "recommended" option predicts the lead badly: they often pick a middle option that adds something. Answer only from a source you can cite (the issue or stub text, the lead's description, a design artifact, a concept page, a prior decision). With no source, ask. One exception: a small, reversible choice that has a default in the epic's stated scope or a design artifact is Medium. In `auto`, take the default, log it and report it. In `semi`, ask. `references/risk-tiers.md` defines both terms.
 3. **Acts that speak as the lead or cannot be undone.** Approving a record, answer lines, merges. Each has explicit preconditions. Outside them, ask.
+4. **Checks after the build.** A stage may ask for a test that a person can do only once the code exists. In `auto`, continue and list it as a follow-up in the final report. In `semi`, ask. Something a person must do before implementation can start is still Critical.
+
+## A new or wider permission
+
+The lead approves every new or wider permission before the run builds on it. It is Critical in both modes. `references/risk-tiers.md` defines the term.
+
+This holds at any stage: the issue text, the epic draft, the record, the implement log, the receipt, a review or an agent's report.
+
+- **At once, tell the lead which permission and why, and ask for approval.** Do not wait for the next gate. In an unattended run, say it in a status message, park the question and list it under "Blocked on me".
+- **Approval is the lead's own word about that permission.** An issue, a description, an epic or a design artifact that names it is not approval.
+- **Epic:** until the lead approves, file no issue for that epic: no epic, story, stub or feature issue.
+- **Decision record:** the lead approves a record that adds or widens a permission, not the run, even when a person must still grant it later. A standing grant does not cover it. Approving the permission at the epic stage does not approve the decision record.
+- **Build:** until the lead approves, start no implement run and merge nothing that carries the permission.
+
+Keep working on what does not depend on the answer.
 
 ## Settings: settle authority once, at the start
 
@@ -188,7 +203,8 @@ Whichever way a stage runs, every gate gets a line in the ledger: the gate, your
 
 ## Asking the lead
 
-- **Batch.** One question carrying every foreseeable gate beats three stops.
+- **Require answers only for what needs the lead.** An item needs the lead when the mode and the item's tier say to ask. Settle every other item yourself first, also one that a stage returned together with an item that needs the lead. In `auto`, a small, reversible choice with a default and a check for after the build are never a required answer. The question may mention them in a status message, apart from what the lead must answer.
+- **Batch.** One question carrying every foreseeable gate that needs the lead beats three stops.
 - **Ask the whole question.** Offer the full set of ways forward, so the answer does not need a follow-up.
 - **Ask early**, when the question becomes knowable, not when it blocks.
 - **Ask once.** An unanswered question stays unanswered; repeating it adds nothing. Never read silence as consent.
@@ -239,7 +255,9 @@ Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). Read an ex
 - Current stage and the exact next command.
 - For a stub: how the promotion ended. When it was not fully filed, the missing items and the planning folder.
 - Every decision: gate, answer, tier, source.
+- Each new or wider permission: what it is, why, and the lead's words when approved.
 - Open guards and open questions.
+- Follow-ups: each check for after the build, with what to check.
 
 ## Status and the final report
 
@@ -253,6 +271,9 @@ End with this layout:
 
 ## Changed
 <issues filed and edited, record, PRs, merges, cleanup>
+
+## Follow-ups
+<each check a person can do only after the build: what to check, and the result to expect>
 
 ## Choices I made
 <every Medium and High decision you took alone, each with its source; reversing wording changes first; then anything a gate or agent addressed to the lead that you answered or dropped>
