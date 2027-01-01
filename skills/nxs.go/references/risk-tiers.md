@@ -11,6 +11,10 @@ How to act on a tier, by mode:
 
 A **cited source** means text you can point to: the issue or stub, the lead's description, a design artifact, a concept page, the product context, a prior decision record, a commit. "It seems reasonable" is not a source.
 
+A **small, reversible choice** is one that needs only an ordinary code change to undo. A choice that affects stored data, permissions, spending or another person's work is not one.
+
+Such a choice has a **default** when the epic's stated scope or a design artifact points to one option: the option builds what they state or show and adds nothing.
+
 A **single-owner repo** is a single-repo workspace whose GitHub owner is the authenticated login.
 
 Contents: [Low](#low) · [Medium](#medium) · [High](#high) · [Critical](#critical) · [Unlisted decisions](#unlisted-decisions)
@@ -43,6 +47,7 @@ Decide in both modes.
 | Decision | `auto` answer |
 |---|---|
 | Epic approval digest (which stories get filed) | Tick every story the issue or stub text names. For a run started from a description, the lead's description decides which stories were asked for. Untick stories the model added with no source. Do not simply accept the pre-ticked set: leads change it more often than not. State the filed set and why |
+| A small, reversible clarification with no cited source, where the epic's stated scope or a design artifact gives a default | Take the default. Record the choice in the log and in the final report |
 | Feature placement | Take the proposed feature or another existing one. A brand-new feature is High |
 | Right-size gate recommends splitting into stubs | Take the recommendation |
 | A pending wording change to the epic or a story that writes down a decision already settled in this run | Apply it through the stage's apply tool with the architect's exact old and new strings. Re-run the record so its digest covers the amended text. Confirm the amendment check is empty |
@@ -59,10 +64,10 @@ Decide in both modes.
 
 | Decision | Preconditions for acting alone |
 |---|---|
-| A clarification where an option changes scope or what the user sees | A cited source settles it. Prefer the option that keeps the epic's stated scope; never take the largest. With no source, ask |
+| A clarification where an option changes scope or what the user sees | A cited source settles it. Prefer the option that keeps the epic's stated scope; never take the largest. With no source, ask, unless it is a small, reversible choice with a default (see [Medium](#medium)) |
 | A wording change that reverses something written down: a concept-page invariant, a success metric, an earlier epic's reasoning | The decision behind it rests on a cited source. List it first under "Choices I made" |
 | File the epic under a brand-new feature | A cited source, such as the lead's description, calls for that feature. With no source, ask |
-| Approve the decision record (close the record sub-issue) | Single-owner repo. An independent review of the draft ended clean. No blocker or "resolve before approval" item is open. Every clarification was settled from a cited source. None touched billing, credentials, security or accounts. Any named design artifact is carried as guarantees. The record retires no story. The approval brief goes in your status message so the lead can interrupt |
+| Approve the decision record (close the record sub-issue) | Single-owner repo. An independent review of the draft ended clean. No blocker or "resolve before approval" item is open. Every clarification was settled from a cited source, or was a small, reversible choice settled by its default. None touched billing, credentials, security or accounts. Any named design artifact is carried as guarantees. The record retires no story. The approval brief goes in your status message so the lead can interrupt |
 | Merge the epic PR | The stop point includes it. `nexus merge-precheck` is clean at the current head. You read the receipt's severity line from the PR itself. Mediums are triaged. The design check ran, or the report says it could not |
 | Merge the distillation PR | Single-owner repo. The stop point includes it. The validator passes. An independent agent checked the pages against the record and the merged diff and found nothing blocking. Every judgment call the distill named is in your report |
 | `F<n> — waived:` for a finding already fixed in another PR | That PR is merged and analyzed clean, and the waiver names it |
@@ -109,4 +114,4 @@ Ask four things:
 3. Does it change scope, an approved design, or what the user sees?
 4. Is there a cited source for the answer?
 
-All four benign: Low. One concern with a cited source: Medium. Speaks as the lead or changes an approved design, with a source: High, and write down the preconditions you are relying on. No source, irreversible, money or credentials: Critical.
+All four benign: Low. One concern with a cited source: Medium. Speaks as the lead or changes an approved design, with a source: High, and write down the preconditions you are relying on. No source, irreversible, money or credentials: Critical. One exception: a small, reversible choice with a default and no cited source is Medium.

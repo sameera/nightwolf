@@ -138,7 +138,7 @@ Say "needs the lead" whenever the context gives no basis. Do not guess.
 Read-only. Report in under 300 words.
 ```
 
-Take "needs the lead" at face value. An answer with no citation is not a cited source.
+Take "needs the lead" at face value. An answer with no citation is not a cited source. A small, reversible choice with a default still follows its row in `risk-tiers.md`.
 
 ## Independent reviewer loop
 

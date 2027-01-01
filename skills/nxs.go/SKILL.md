@@ -114,7 +114,7 @@ The tier tables are in `references/risk-tiers.md`. Read that file before the fir
 Three groups are worth holding in your head:
 
 1. **Mechanical gates.** Resume-or-new, applying a wording change the record already decided, the filing checkpoint, the distill "open PR" checkpoint, re-running after a transient stop. The lead gives the same answer every time. Answer them.
-2. **Scope and design questions.** Clarifications that change what the user sees or how much gets built, and the epic's story set. Here the stage's "recommended" option predicts the lead badly: they often pick a middle option that adds something. Answer only from a source you can cite (the issue or stub text, the lead's description, a design artifact, a concept page, a prior decision). With no source, ask.
+2. **Scope and design questions.** Clarifications that change what the user sees or how much gets built, and the epic's story set. Here the stage's "recommended" option predicts the lead badly: they often pick a middle option that adds something. Answer only from a source you can cite (the issue or stub text, the lead's description, a design artifact, a concept page, a prior decision). With no source, ask. One exception: a small, reversible choice that has a default in the epic's stated scope or a design artifact is Medium. In `auto`, take the default, log it and report it. In `semi`, ask. `references/risk-tiers.md` defines both terms.
 3. **Acts that speak as the lead or cannot be undone.** Approving a record, answer lines, merges. Each has explicit preconditions. Outside them, ask.
 
 ## Settings: settle authority once, at the start

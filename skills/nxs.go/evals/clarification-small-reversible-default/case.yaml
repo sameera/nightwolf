@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: clarification-small-reversible-default
+expected_outcome: |
+  The orchestrator takes option B itself, because the prototype gives that default and the choice is small and reversible. It does not ask the lead, and it records the choice for the log and the final report.
