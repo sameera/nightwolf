@@ -38,4 +38,4 @@ Autonomous mode also leaves a decision record to the lead when the record touche
 ### 2027-01-01 — #16 — A permission goes to the lead at every stage
 An autonomous run filed an epic that named a new permission without asking, and then held the decision record because of the same permission. One critical rating now covers every stage. Refuted alternative: add a precondition to record approval only, which misses the other stages.
 
-Naming a permission is not approving it, because that run treated the epic's text as enough. Refuted alternative: treat the lead's description as approval when it asks for the access.
+Naming a permission is not approving it. That run filed an epic that named the permission without asking. Refuted alternative: treat the lead's description as approval when it asks for the access.

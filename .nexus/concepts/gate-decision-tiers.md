@@ -17,9 +17,9 @@ Both modes decide low-risk questions and ask about critical ones. Semi-autonomou
 
 A cited source is text the run can point to, such as an issue, the lead's description, a design artifact or an earlier decision. A guess that seems reasonable is not a source.
 
-A small, reversible choice needs only an ordinary code change to undo. It is medium risk when the epic's stated scope or a design artifact gives a default.
+A small, reversible choice needs only an ordinary code change to undo. It is medium risk when the epic's stated scope or a design artifact gives a default. A choice affecting stored data, permissions, spending or another person's work does not qualify.
 
-A check that is possible only after the build is also medium risk. Autonomous mode continues and lists it as a follow-up in the final report.
+A check possible only after the build is also medium risk. Autonomous mode continues and lists it as a follow-up in the final report.
 
 Choosing which stories to file is medium risk. In a run started from a description, the description decides which stories were asked for. The run leaves out stories that the model added without a source.
 
@@ -32,7 +32,7 @@ Filing under an existing feature is medium risk. Filing under a brand-new featur
 3. ~~A question that changes scope or what the user sees is answered without the lead only in autonomous mode and only from a cited source.~~ A question that changes scope or what the user sees is answered without the lead only in autonomous mode, and only from a cited source or, for a small, reversible choice, from a default in the epic's stated scope or a design artifact. The run logs and reports each default it takes.
 4. An epic planned from a description is rated by the same rules as one planned from an issue.
 5. The run never reports a check for after the build as passed.
-6. A question to the lead requires answers only for the items that the mode and the tier say to ask.
+6. A question to the lead requires answers only for items the mode and tier say to ask.
 
 ## Integration Points
 
