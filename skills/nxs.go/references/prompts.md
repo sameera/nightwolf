@@ -30,7 +30,8 @@ GitHub, and return to me. Return every open question together. For each one give
 - the question and its options, in plain words,
 - your recommended answer with a one-line reason,
 - whether any option changes scope or what the user sees,
-- whether the choice is hard to reverse (stored data, GitHub writes, permissions).
+- whether the choice is hard to reverse (stored data, GitHub writes, permissions),
+- whether it is a check a person can do only after the build.
 
 Do not answer clarifications yourself. File nothing, close nothing and change no
 label until I send you an explicit approval. Do not approve the record; I do that.

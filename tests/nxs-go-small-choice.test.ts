@@ -1,30 +1,8 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { repoRoot } from "./helpers.ts";
-
-const skill: string = join(repoRoot, "skills/nxs.go");
-
-function read(path: string): string {
-    return readFileSync(join(skill, path), "utf8");
-}
-
-/** The lines of one "## " section, without its heading. */
-function section(text: string, heading: string): string[] {
-    const lines: string[] = text.split("\n");
-    const start: number = lines.indexOf(`## ${heading}`);
-    assert.notEqual(start, -1, `no section "${heading}"`);
-    const end: number = lines.findIndex((line: string, i: number): boolean => i > start && line.startsWith("## "));
-    return lines.slice(start + 1, end === -1 ? undefined : end);
-}
-
-/** The one line that contains the given text. */
-function line(lines: string[], needle: string): string {
-    const found: string[] = lines.filter((candidate: string): boolean => candidate.includes(needle));
-    assert.equal(found.length, 1, `expected one line with "${needle}", found ${found.length}`);
-    return found[0];
-}
+import { line, read, section, skill } from "./skill-text.ts";
 
 const tiers: string = read("references/risk-tiers.md");
 const stages: string = read("references/stages.md");

@@ -111,11 +111,12 @@ How to rate something the tables do not list: raise the tier when the act is irr
 
 The tier tables are in `references/risk-tiers.md`. Read that file before the first stage; you will consult it at every gate.
 
-Three groups are worth holding in your head:
+Four groups are worth holding in your head:
 
 1. **Mechanical gates.** Resume-or-new, applying a wording change the record already decided, the filing checkpoint, the distill "open PR" checkpoint, re-running after a transient stop. The lead gives the same answer every time. Answer them.
 2. **Scope and design questions.** Clarifications that change what the user sees or how much gets built, and the epic's story set. Here the stage's "recommended" option predicts the lead badly: they often pick a middle option that adds something. Answer only from a source you can cite (the issue or stub text, the lead's description, a design artifact, a concept page, a prior decision). With no source, ask. One exception: a small, reversible choice that has a default in the epic's stated scope or a design artifact is Medium. In `auto`, take the default, log it and report it. In `semi`, ask. `references/risk-tiers.md` defines both terms.
 3. **Acts that speak as the lead or cannot be undone.** Approving a record, answer lines, merges. Each has explicit preconditions. Outside them, ask.
+4. **Checks after the build.** A stage may ask for a test that a person can do only once the code exists. In `auto`, continue and list it as a follow-up in the final report. In `semi`, ask. Something a person must do before implementation can start is still Critical.
 
 ## Settings: settle authority once, at the start
 
@@ -240,6 +241,7 @@ Keep a ledger at `.nexus/tmp/nxs-go/epic-<N>/ledger.md` (gitignored). Read an ex
 - For a stub: how the promotion ended. When it was not fully filed, the missing items and the planning folder.
 - Every decision: gate, answer, tier, source.
 - Open guards and open questions.
+- Follow-ups: each check for after the build, with what to check.
 
 ## Status and the final report
 
@@ -253,6 +255,9 @@ End with this layout:
 
 ## Changed
 <issues filed and edited, record, PRs, merges, cleanup>
+
+## Follow-ups
+<each check a person can do only after the build: what to check, and the result to expect>
 
 ## Choices I made
 <every Medium and High decision you took alone, each with its source; reversing wording changes first; then anything a gate or agent addressed to the lead that you answered or dropped>

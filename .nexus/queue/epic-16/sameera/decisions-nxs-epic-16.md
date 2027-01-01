@@ -7,3 +7,13 @@
 - **Choice:** the approval precondition now accepts a clarification settled by its default, not only by a cited source.
 - **Why:** otherwise the run takes the default and then stops at record approval anyway.
 - **Refuted alternative:** leave the precondition unchanged.
+
+## 2027-01-01 — A check for after the build is rated Medium
+- **Choice:** rate a question that is a check possible only after the build as Medium.
+- **Why:** `auto` then continues and reports it, and `semi` still asks, which the epic leaves unchanged.
+- **Refuted alternative:** rate it Low, which would also stop `semi` from asking.
+
+## 2027-01-01 — A follow-up is a report line
+- **Choice:** list the check under a "Follow-ups" heading in the final report and in the ledger, and file no issue.
+- **Why:** the story asks for a report entry, and the ledger keeps it across a restart.
+- **Refuted alternative:** file a follow-up issue for each check.

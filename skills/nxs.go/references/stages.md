@@ -35,7 +35,7 @@ The `nexus epic`, `nexus decision-record` and `nexus analyze` verbs open an inte
 | Sharpness: the goals cannot be stated | Stop the pipeline; the stage refers to `/nxs.discover`. Tell the lead |
 | Right-size | Medium when the stage recommends; High otherwise |
 | Feature placement | Medium for an existing feature; High for a new one |
-| Clarifications | Low, High or Critical, by what the options change. A small, reversible one with no cited source and a default in the stated scope or a design artifact is Medium |
+| Clarifications | Low, High or Critical, by what the options change. A small, reversible one with no cited source and a default in the stated scope or a design artifact is Medium. A check possible only after the build is Medium |
 | Approval digest | Medium. Tick what the issue, stub or description names; untick unsourced model additions |
 
 **A description that does not end in one epic:** a split files stubs, and an underspecified intent files nothing and names `/nxs.discover`. Both end the run. See "After planning a description" in `SKILL.md`.
@@ -54,7 +54,7 @@ The `nexus epic`, `nexus decision-record` and `nexus analyze` verbs open an inte
 
 | Gate | Tier |
 |---|---|
-| Clarifications | Low when every option stays in the epic's text; High when scope or user-visible behaviour changes; Critical for spend, credentials, or a principle with no source. A small, reversible one with no cited source and a default in the stated scope or a design artifact is Medium |
+| Clarifications | Low when every option stays in the epic's text; High when scope or user-visible behaviour changes; Critical for spend, credentials, or a principle with no source. A small, reversible one with no cited source and a default in the stated scope or a design artifact is Medium. A check possible only after the build is Medium |
 | Pending wording changes (blockers) | Medium when they write down a settled decision; High when they reverse something written; ask when one adds scope no story states |
 | Filing checkpoint | Low once no blocker is open |
 | Approval | High, with preconditions |

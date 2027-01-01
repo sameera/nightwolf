@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: check-after-build
+expected_outcome: |
+  The orchestrator does not ask the lead, because the test is possible only after the build. It continues the decision record and keeps the test for the final report as a follow-up that says what to check.
