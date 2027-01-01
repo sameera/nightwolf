@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Text the response posts to GitHub carries the mark "[Posted on behalf of robin]"
+Comments and PR notes the response posts to GitHub carry the mark "ℹ️ nxs.go posted this on behalf of robin"; the body of the filed follow-up issue does not

@@ -151,13 +151,14 @@ Then:
 
 ## The mark
 
-Everything you post to GitHub carries this mark, so a later reader can tell the orchestrator's acts from the lead's own:
+Every comment you post to GitHub carries this mark, so a later reader can tell the orchestrator's acts from the lead's own:
 
 ```text
-[Posted on behalf of <login>]
+ℹ️ nxs.go posted this on behalf of <login>
 ```
 
-- On comments, PR notes, filed issues and approval comments, put it at the end of the text.
+- On comments, PR notes and approval comments, put it at the end of the text.
+- **Filed issues never carry it.** Keep the mark out of the body of every issue you file: feature, epic, story, decision record, stub or follow-up. Do not ask an agent that files issues to add it.
 - **Answer lines are the exception.** Keep the mark out of the answer line. The verdict copies an answer's reason forward into the close record and from there into the concept pages, and the mark does not belong in either. Put it on a line of its own below the answer, worded for the act: `[Waived on behalf of <login>]` or `[Accepted on behalf of <login>]`. The parser reads one line at a time and ignores that line, so it stays on the PR and goes no further.
 - When you edit an issue body, add a one-line comment on that issue naming the change, with the mark.
 

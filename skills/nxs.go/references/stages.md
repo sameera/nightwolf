@@ -63,7 +63,7 @@ The `nexus epic`, `nexus decision-record` and `nexus analyze` verbs open an inte
 
 **Review before approval:** dispatch an independent reviewer on the draft (`prompts.md`). Loop reviewer → fixer → same reviewer until clean.
 
-**Approval:** `gh issue close <record> --reason completed --comment "Approved. [Posted on behalf of <login>]"`. Verify with `nexus record-digest --issue <record>`: it must print `"approved":true`. Put a short approval brief in your status message: the decisions, anything that changes what the user sees, the sources.
+**Approval:** `gh issue close <record> --reason completed --comment "Approved. ℹ️ nxs.go posted this on behalf of <login>"`. Verify with `nexus record-digest --issue <record>`: it must print `"approved":true`. Put a short approval brief in your status message: the decisions, anything that changes what the user sees, the sources.
 
 **Done when:** the record sub-issue is closed as completed and the digest reads approved.
 
